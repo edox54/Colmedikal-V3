@@ -85,7 +85,7 @@ export function generateQuotePDF(options: PDFGeneratorOptions): jsPDF {
     doc.setFontSize(7.5);
     doc.setTextColor(100, 116, 139);
     doc.text('Colmedikal - Sede Principal: Av. República E6-447 Y Eloy Alfaro Ed. Castillo Sánchez, Quito - Ecuador.', 15, pageHeight - 9);
-    doc.text('Superintendencia de Compañías del Ecuador Registro Reg: 923-CO. Teléfono: 02-2567191 | WhatsApp: 098 702 8756 | Correo: info@colmedikal.com', 15, pageHeight - 5);
+    doc.text('Superintendencia de Compañías del Ecuador Registro Reg: 923-CO. Teléfono: 02-2567191 | WhatsApp: 099 454 6328 | Correo: info@colmedikal.com', 15, pageHeight - 5);
 
     doc.setFont('helvetica', 'bold');
     doc.text('Página 1 de 1', pageWidth - 30, pageHeight - 7);

@@ -76,7 +76,7 @@ export default function TramitesOnline({ setCurrentPage }: TramitesOnlineProps) 
 
       <p className="text-center text-xs text-slate-500">
         ¿Aún no tienes acceso a Mi Colmedikal?{' '}
-        <a href="https://wa.me/593987028756?text=Hola%2C%20necesito%20acceso%20a%20Mi%20Colmedikal" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-teal-700 hover:underline"><MessageCircle className="h-3.5 w-3.5" />Escríbenos por WhatsApp</a>
+        <a href="https://wa.me/593994546328?text=Hola%2C%20necesito%20acceso%20a%20Mi%20Colmedikal" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-teal-700 hover:underline"><MessageCircle className="h-3.5 w-3.5" />Escríbenos por WhatsApp</a>
       </p>
     </div>
   );

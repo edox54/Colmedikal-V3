@@ -73,7 +73,7 @@ export function ForgotPassword({ onBack }: { onBack: () => void }) {
           <button type="submit" disabled={busy || !doc.trim()} className={btnCls}>{busy && <Loader2 className="w-4 h-4 animate-spin" />}Enviar enlace</button>
         </form>
       )}
-      <p className="text-[10px] text-slate-400 text-center">¿Cambiaste de correo? Escríbenos por WhatsApp al <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="font-bold text-teal-700">098 702 8756</a>.</p>
+      <p className="text-[10px] text-slate-400 text-center">¿Cambiaste de correo? Escríbenos por WhatsApp al <a href="https://wa.me/593994546328" target="_blank" rel="noreferrer" className="font-bold text-teal-700">099 454 6328</a>.</p>
     </div>
   );
 }

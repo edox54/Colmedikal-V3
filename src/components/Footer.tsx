@@ -129,7 +129,8 @@ export default function Footer() {
                 <span className="w-5 h-5 flex items-center justify-center text-teal-400 shrink-0 mt-0.5 font-bold">💬</span>
                 <div>
                   <span className="block text-xs text-slate-500 font-medium">WhatsApp</span>
-                  <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="text-white hover:text-teal-300 font-medium font-mono text-base">098 702 8756</a>
+                  <a href="https://wa.me/593994546328" target="_blank" rel="noreferrer" className="text-white hover:text-teal-300 font-medium font-mono text-base">099 454 6328</a>
+                  <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="block text-slate-300 hover:text-teal-300 font-mono text-sm">098 702 8756 <span className="text-xs text-slate-400">(secundario)</span></a>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">

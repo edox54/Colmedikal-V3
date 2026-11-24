@@ -621,7 +621,7 @@ export default function DirectorioMedico() {
                             📞 02-2567191 - Central Telefónica
                           </p>
                           <p className="text-xs font-bold text-slate-700">
-                            💬 098 702 8756 - WhatsApp Citas
+                            💬 099 454 6328 - WhatsApp Citas
                           </p>
                         </div>
                         

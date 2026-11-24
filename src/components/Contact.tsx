@@ -33,7 +33,7 @@ export default function Contact({ setCurrentPage }: ContactProps) {
     {
       city: 'Sede Principal - Quito',
       address: 'Av. República E6-447 Y Eloy Alfaro Ed. Castillo Sánchez',
-      phones: '02-2567191 (WhatsApp: 098 702 8756)',
+      phones: '02-2567191 (WhatsApp: 099 454 6328)',
       email: 'info@colmedikal.com'
     }
   ];
@@ -74,7 +74,7 @@ export default function Contact({ setCurrentPage }: ContactProps) {
       if (!r.ok || !j.success) throw new Error(j.message || 'error');
       navigate('/gracias', { state: { ticketId: j.ticket, name: formData.fullName, subject: formData.topic } });
     } catch {
-      setErrors({ message: 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp al 098 702 8756.' });
+      setErrors({ message: 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp al 099 454 6328.' });
     } finally {
       setSending(false);
     }
@@ -127,9 +127,10 @@ export default function Contact({ setCurrentPage }: ContactProps) {
                 </div>
                 <div>
                   <span className="block text-xs text-slate-400 font-semibold uppercase tracking-wider">WhatsApp — Equipo de Agendamiento</span>
-                  <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="block text-base font-bold text-slate-900 font-mono hover:text-emerald-650 transition-colors">
-                    098 702 8756
+                  <a href="https://wa.me/593994546328" target="_blank" rel="noreferrer" className="block text-base font-bold text-slate-900 font-mono hover:text-emerald-650 transition-colors">
+                    099 454 6328
                   </a>
+                  <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="block text-sm font-semibold text-slate-600 font-mono hover:text-emerald-650 transition-colors">098 702 8756 <span className="text-[11px] font-normal text-slate-400">(WhatsApp secundario)</span></a>
                   <span className="text-[11px] text-slate-500">Atiende coordinación médica — citas, autorizaciones y consultas de afiliados</span>
                 </div>
               </div>

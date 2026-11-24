@@ -559,7 +559,7 @@ function generateQuotePDF(options) {
     doc.setFontSize(7.5);
     doc.setTextColor(100, 116, 139);
     doc.text("Colmedikal - Sede Principal: Av. Rep\xFAblica E6-447 Y Eloy Alfaro Ed. Castillo S\xE1nchez, Quito - Ecuador.", 15, pageHeight - 9);
-    doc.text("Superintendencia de Compa\xF1\xEDas del Ecuador Registro Reg: 923-CO. Tel\xE9fono: 02-2567191 | WhatsApp: 098 702 8756 | Correo: info@colmedikal.com", 15, pageHeight - 5);
+    doc.text("Superintendencia de Compa\xF1\xEDas del Ecuador Registro Reg: 923-CO. Tel\xE9fono: 02-2567191 | WhatsApp: 099 454 6328 | Correo: info@colmedikal.com", 15, pageHeight - 5);
     doc.setFont("helvetica", "bold");
     doc.text("P\xE1gina 1 de 1", pageWidth - 30, pageHeight - 7);
   };
@@ -749,7 +749,8 @@ async function sendEach(to, mail) {
   if (list.length && failed.length === list.length) throw failed[0].reason;
 }
 var CLAIMS_NOTIFY_TO = (process.env.CLAIMS_NOTIFY_TO || "liquidaciones@colmedikal.com").split(",").map((s) => s.trim()).filter(Boolean);
-var WHATSAPP = "098 702 8756";
+var WHATSAPP = "099 454 6328";
+var WHATSAPP_ALT = "098 702 8756";
 var LOGO_URL = "https://colmedikal.com/brand/colmedikal-logo.png";
 var findPlan = (d) => PLANS.find((p) => p.id === d.planId) || (d.plan ? PLANS.find((p) => d.plan.startsWith(p.name)) : void 0);
 function quotePdfAttachment(d) {
@@ -777,7 +778,7 @@ function quotePdfAttachment(d) {
   });
   return { filename: `Colmedikal_Cotizacion_${d.code}.pdf`, content: Buffer.from(doc.output("arraybuffer")), contentType: "application/pdf" };
 }
-var WHATSAPP_URL = "https://wa.me/593987028756";
+var WHATSAPP_URL = "https://wa.me/593994546328";
 var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 var money = (n) => `$${n.toFixed(2)}`;
 var rows = (pairs) => pairs.filter(([, v]) => v !== void 0 && v !== null && v !== "").map(([k, v]) => `<tr><td style="padding:8px 12px;color:#64748b;font-size:13px;border-bottom:1px solid #e2e8f0">${esc(k)}</td><td style="padding:8px 12px;color:#0f172a;font-size:13px;font-weight:600;border-bottom:1px solid #e2e8f0">${esc(v)}</td></tr>`).join("");
@@ -786,22 +787,24 @@ var layout = (title, body) => `<!doctype html><html><body style="margin:0;backgr
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:12px;overflow:hidden">
 <tr><td style="background:#fff;padding:18px 24px;border-top:4px solid #0C4169;border-bottom:1px solid #e2e8f0"><img src="${LOGO_URL}" alt="Colmedikal \u2014 Medicina Prepagada S.A." width="180" style="display:block;width:180px;height:auto;border:0"></td></tr>
 <tr><td style="padding:24px"><h1 style="margin:0 0 16px;font-size:18px;color:#0C4169">${esc(title)}</h1>${body}</td></tr>
-<tr><td style="padding:16px 24px;background:#f8fafc;color:#64748b;font-size:12px">Colmedikal \xB7 Medicina prepagada \xB7 <a href="https://colmedikal.com" style="color:#0d9488">colmedikal.com</a> \xB7 WhatsApp <a href="${WHATSAPP_URL}" style="color:#0d9488">${WHATSAPP}</a></td></tr>
+<tr><td style="padding:16px 24px;background:#f8fafc;color:#64748b;font-size:12px">Colmedikal \xB7 Medicina prepagada \xB7 <a href="https://colmedikal.com" style="color:#0d9488">colmedikal.com</a> \xB7 WhatsApp <a href="${WHATSAPP_URL}" style="color:#0d9488">${WHATSAPP}</a> \xB7 <a href="https://wa.me/593987028756" style="color:#0d9488">${WHATSAPP_ALT}</a></td></tr>
 </table></td></tr></table></body></html>`;
 function clientMail(d) {
   const first = d.fullName.split(" ")[0] || d.fullName;
-  const title = d.plan ? `Tu cotizaci\xF3n ${d.plan.split(" \u2014 ")[0]}` : "Recibimos tu solicitud de cotizaci\xF3n";
-  const body = `<p style="font-size:14px;color:#334155;line-height:1.6">Hola ${esc(first)}, gracias por cotizar con Colmedikal. Estos son los datos de tu solicitud:</p>
+  const hasPlan = !!d.plan;
+  const title = hasPlan ? `Tu cotizaci\xF3n ${d.plan.split(" \u2014 ")[0]}` : "Recibimos tu solicitud";
+  const intro = hasPlan ? `Hola ${esc(first)}, gracias por cotizar con Colmedikal. Estos son los datos de tu solicitud:` : `Hola ${esc(first)}, hemos recibido tu solicitud. Nuestro equipo de ventas se comunicar\xE1 contigo para darte m\xE1s detalles.`;
+  const body = `<p style="font-size:14px;color:#334155;line-height:1.6">${intro}</p>
 <table width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 20px">${rows([
-    ["C\xF3digo de cotizaci\xF3n", d.code],
-    ["Plan", d.plan || "Por definir con tu asesor"],
+    ["C\xF3digo de solicitud", d.code],
+    ["Plan", d.plan],
     ["Valor mensual referencial", d.price > 0 ? money(d.price) : ""],
     ["Personas a cubrir", d.members],
     ["Provincia", d.province]
   ])}</table>
-${d.plan && findPlan(d) ? '<p style="font-size:14px;color:#334155;line-height:1.6">Adjuntamos en PDF la informaci\xF3n de tu plan para que la tengas siempre a mano.</p>' : ""}
-<p style="font-size:14px;color:#334155;line-height:1.6">Un asesor de afiliaci\xF3n se pondr\xE1 en contacto contigo para confirmar tu cotizaci\xF3n. Si prefieres adelantarte, escr\xEDbenos por WhatsApp indicando tu c\xF3digo <b>${esc(d.code)}</b>.</p>
-<p style="text-align:center;margin:24px 0"><a href="${WHATSAPP_URL}?text=${encodeURIComponent(`Hola, mi c\xF3digo de cotizaci\xF3n es ${d.code}`)}" style="background:#0d9488;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;font-size:14px">Escribir por WhatsApp</a></p>`;
+${hasPlan && findPlan(d) ? '<p style="font-size:14px;color:#334155;line-height:1.6">Adjuntamos en PDF la informaci\xF3n de tu plan para que la tengas siempre a mano.</p>' : ""}
+<p style="font-size:14px;color:#334155;line-height:1.6">${hasPlan ? "Un asesor de afiliaci\xF3n se pondr\xE1 en contacto contigo para confirmar tu cotizaci\xF3n. " : ""}Si prefieres adelantarte, escr\xEDbenos por WhatsApp indicando tu c\xF3digo <b>${esc(d.code)}</b>.</p>
+<p style="text-align:center;margin:24px 0"><a href="${WHATSAPP_URL}?text=${encodeURIComponent(`Hola, mi c\xF3digo de solicitud es ${d.code}`)}" style="background:#0d9488;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;font-size:14px">Escribir por WhatsApp</a></p>`;
   return { subject: `${title} \xB7 ${d.code}`, html: layout(title, body) };
 }
 function teamMail(d, isNew) {
@@ -1206,7 +1209,7 @@ function registerPortalPasswordRoutes(app, deps) {
     if (!mailer || !c?.email) return;
     const title = "Tu contrase\xF1a de Mi Colmedikal cambi\xF3";
     const body = `<p style="font-size:14px;color:#334155;line-height:1.6">Hola ${esc(c.fullName.split(" ")[0])}, la contrase\xF1a de tu cuenta en Mi Colmedikal se cambi\xF3 ${esc(how)} el ${esc((/* @__PURE__ */ new Date()).toLocaleString("es-EC", { timeZone: "America/Guayaquil", dateStyle: "long", timeStyle: "short" }))}.</p>
-<p style="font-size:14px;color:#334155;line-height:1.6">Si fuiste t\xFA, no necesitas hacer nada. <b>Si no reconoces este cambio</b>, restablece tu contrase\xF1a de inmediato desde <a href="${PORTAL_URL}" style="color:#0d9488">Mi Colmedikal</a> y escr\xEDbenos por WhatsApp al 098 702 8756.</p>`;
+<p style="font-size:14px;color:#334155;line-height:1.6">Si fuiste t\xFA, no necesitas hacer nada. <b>Si no reconoces este cambio</b>, restablece tu contrase\xF1a de inmediato desde <a href="${PORTAL_URL}" style="color:#0d9488">Mi Colmedikal</a> y escr\xEDbenos por WhatsApp al 099 454 6328.</p>`;
     await mailer.sendMail({ from: MAIL_FROM, to: c.email, replyTo: CLIENT_REPLY_TO, subject: title, html: layout(title, body) });
   };
   const issueLink = (leadId, ttl) => {
@@ -3574,7 +3577,7 @@ ${[...staticUrls, ...extraUrls, ...blogUrls].join("\n")}
           },
           contactPoint: [
             { "@type": "ContactPoint", telephone: "+593-2-2567191", contactType: "customer service", areaServed: "EC", availableLanguage: "Spanish" },
-            { "@type": "ContactPoint", telephone: "+593-98-7028756", contactType: "customer service", contactOption: "TollFree", areaServed: "EC", availableLanguage: "Spanish" }
+            { "@type": "ContactPoint", telephone: "+593-99-4546328", contactType: "customer service", contactOption: "TollFree", areaServed: "EC", availableLanguage: "Spanish" }
           ],
           areaServed: [
             { "@type": "City", name: "Quito" },

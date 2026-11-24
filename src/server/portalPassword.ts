@@ -69,7 +69,7 @@ export function registerPortalPasswordRoutes(app: Express, deps: {
     if (!mailer || !c?.email) return;
     const title = 'Tu contraseña de Mi Colmedikal cambió';
     const body = `<p style="font-size:14px;color:#334155;line-height:1.6">Hola ${esc(c.fullName.split(' ')[0])}, la contraseña de tu cuenta en Mi Colmedikal se cambió ${esc(how)} el ${esc(new Date().toLocaleString('es-EC', { timeZone: 'America/Guayaquil', dateStyle: 'long', timeStyle: 'short' }))}.</p>
-<p style="font-size:14px;color:#334155;line-height:1.6">Si fuiste tú, no necesitas hacer nada. <b>Si no reconoces este cambio</b>, restablece tu contraseña de inmediato desde <a href="${PORTAL_URL}" style="color:#0d9488">Mi Colmedikal</a> y escríbenos por WhatsApp al 098 702 8756.</p>`;
+<p style="font-size:14px;color:#334155;line-height:1.6">Si fuiste tú, no necesitas hacer nada. <b>Si no reconoces este cambio</b>, restablece tu contraseña de inmediato desde <a href="${PORTAL_URL}" style="color:#0d9488">Mi Colmedikal</a> y escríbenos por WhatsApp al 099 454 6328.</p>`;
     await mailer.sendMail({ from: MAIL_FROM, to: c.email, replyTo: CLIENT_REPLY_TO, subject: title, html: layout(title, body) });
   };
 

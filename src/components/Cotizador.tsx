@@ -72,6 +72,9 @@ const PROVINCES = [
   'Zamora Chinchipe'
 ];
 
+// Selección/comparativo de planes desactivado: solo se recopilan datos y se confirma por correo. Poner en true para reactivar.
+const PLAN_SELECTION_ENABLED = false;
+
 export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -244,7 +247,7 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
       // the quote must reflect THAT plan from the very first lead — no more
       // fabricated 'proteccion' default with a blank name, which is what caused
       // the backend to show "sin plan seleccionado" for people who did pick one.
-      const preselectedPlan = preselectedPlanId ? plansComparativo.find(p => p.id === preselectedPlanId) : undefined;
+      const preselectedPlan = PLAN_SELECTION_ENABLED && preselectedPlanId ? plansComparativo.find(p => p.id === preselectedPlanId) : undefined;
       const estimatedPrice = calculateDynamicPrice(preselectedPlan ? preselectedPlan.basePrice : (plansComparativo.find(p => p.id === 'proteccion')?.basePrice ?? 14));
       const result = await addLead({
         fullName: `${firstName} ${lastName}`,
@@ -529,7 +532,7 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
               <div>
                 
                 {/* Plan pre-seleccionado desde homepage */}
-                {quoteStep === 1 && preselectedPlanId && (() => {
+                {PLAN_SELECTION_ENABLED && quoteStep === 1 && preselectedPlanId && (() => {
                   const preplan = plansComparativo.find(p => p.id === preselectedPlanId);
                   if (!preplan) return null;
                   const isGold = preselectedPlanId === 'plus';
@@ -851,7 +854,7 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
                     <span>Generando Cotización...</span>
                   ) : (
                     <>
-                      <span>{quoteStep === 3 ? 'Finalizar y Ver Comparativa' : 'Siguiente Paso'}</span>
+                      <span>{quoteStep === 3 ? PLAN_SELECTION_ENABLED ? 'Finalizar y Ver Comparativa' : 'Enviar solicitud' : 'Siguiente Paso'}</span>
                       <ArrowRight className="w-4 h-4 text-[#4597CA]" />
                     </>
                   )}
@@ -860,6 +863,42 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
               </div>
             </div>
 
+          </div>
+        ) : !PLAN_SELECTION_ENABLED ? (
+          /* Selección de planes desactivada: solo se confirma la recepción de la solicitud */
+          <div className="max-w-xl mx-auto bg-white p-8 sm:p-10 rounded-3xl border border-slate-205 shadow-xl text-center space-y-5" id="cotizador-thanks-module">
+            {duplicateCodes.length > 0 && (
+              <p className="text-xs text-amber-800 bg-amber-50 border border-amber-300 rounded-xl p-3">
+                Ya teníamos una solicitud con estos datos de contacto. Tu código de cotización es <strong>{duplicateCodes[0]}</strong>.
+              </p>
+            )}
+            <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <Check className="w-7 h-7 stroke-[3]" />
+            </div>
+            <h2 className="text-2xl font-extrabold text-[#0C4169] tracking-tight">¡Recibimos tu solicitud!</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Gracias, {firstName}. Nuestro equipo de ventas se comunicará contigo para darte más detalles.
+              Te enviamos un correo de confirmación a <strong>{email}</strong>.
+            </p>
+            <p className="text-xs text-slate-500">
+              Código de solicitud: <strong className="font-mono">{leadCode}</strong>
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+              <button
+                onClick={() => navigate('/')}
+                className="px-5 py-2.5 bg-[#0C4169] text-white hover:bg-slate-900 text-xs font-bold rounded-xl transition duration-200 cursor-pointer"
+              >
+                Ir al inicio
+              </button>
+              <a
+                href={`https://wa.me/593994546328?text=${encodeURIComponent(`Hola, mi código de solicitud es ${leadCode}`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-5 py-2.5 bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold rounded-xl transition duration-200"
+              >
+                Escribir por WhatsApp
+              </a>
+            </div>
           </div>
         ) : (
           /* RESULT DISPLAY SCREEN GRID MODULE WITH DYNAMIC CRM FEEDBACK LOGS */
@@ -885,7 +924,7 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
                     ))}
                   </div>
                   <p className="text-[11px] text-amber-700 pt-1">
-                    Un asesor dará seguimiento a tu solicitud existente. Si necesitas ayuda inmediata, escríbenos por WhatsApp al 098 702 8756.
+                    Un asesor dará seguimiento a tu solicitud existente. Si necesitas ayuda inmediata, escríbenos por WhatsApp al 099 454 6328.
                   </p>
                 </div>
               </div>
@@ -1379,7 +1418,7 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
                                 </p>
                                 <div className="p-2.5 bg-white border border-slate-200 rounded-xl space-y-1 mt-1 font-bold text-slate-800 text-[10.5px]">
                                   <p>📞 Central Fija: 022 567191</p>
-                                  <p>💬 WhatsApp Red: 0987028756 - 0981975410</p>
+                                  <p>💬 WhatsApp Red: 0994546328 - 0981975410</p>
                                 </div>
                               </div>
 

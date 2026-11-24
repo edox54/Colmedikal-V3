@@ -38,7 +38,8 @@ export async function sendEach(to: string[], mail: Omit<SendMailOptions, 'to' | 
 export const CLAIMS_NOTIFY_TO = (process.env.CLAIMS_NOTIFY_TO || 'liquidaciones@colmedikal.com')
   .split(',').map(s => s.trim()).filter(Boolean);
 
-const WHATSAPP = '098 702 8756';
+const WHATSAPP = '099 454 6328';
+const WHATSAPP_ALT = '098 702 8756';
 const LOGO_URL = 'https://colmedikal.com/brand/colmedikal-logo.png';
 
 const findPlan = (d: LeadMailData) =>
@@ -70,7 +71,7 @@ export function quotePdfAttachment(d: LeadMailData): { filename: string; content
   });
   return { filename: `Colmedikal_Cotizacion_${d.code}.pdf`, content: Buffer.from(doc.output('arraybuffer')), contentType: 'application/pdf' };
 }
-const WHATSAPP_URL = 'https://wa.me/593987028756';
+const WHATSAPP_URL = 'https://wa.me/593994546328';
 
 export const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -105,23 +106,27 @@ export const layout = (title: string, body: string) => `<!doctype html><html><bo
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:12px;overflow:hidden">
 <tr><td style="background:#fff;padding:18px 24px;border-top:4px solid #0C4169;border-bottom:1px solid #e2e8f0"><img src="${LOGO_URL}" alt="Colmedikal — Medicina Prepagada S.A." width="180" style="display:block;width:180px;height:auto;border:0"></td></tr>
 <tr><td style="padding:24px"><h1 style="margin:0 0 16px;font-size:18px;color:#0C4169">${esc(title)}</h1>${body}</td></tr>
-<tr><td style="padding:16px 24px;background:#f8fafc;color:#64748b;font-size:12px">Colmedikal · Medicina prepagada · <a href="https://colmedikal.com" style="color:#0d9488">colmedikal.com</a> · WhatsApp <a href="${WHATSAPP_URL}" style="color:#0d9488">${WHATSAPP}</a></td></tr>
+<tr><td style="padding:16px 24px;background:#f8fafc;color:#64748b;font-size:12px">Colmedikal · Medicina prepagada · <a href="https://colmedikal.com" style="color:#0d9488">colmedikal.com</a> · WhatsApp <a href="${WHATSAPP_URL}" style="color:#0d9488">${WHATSAPP}</a> · <a href="https://wa.me/593987028756" style="color:#0d9488">${WHATSAPP_ALT}</a></td></tr>
 </table></td></tr></table></body></html>`;
 
 export function clientMail(d: LeadMailData) {
   const first = d.fullName.split(' ')[0] || d.fullName;
-  const title = d.plan ? `Tu cotización ${d.plan.split(' — ')[0]}` : 'Recibimos tu solicitud de cotización';
-  const body = `<p style="font-size:14px;color:#334155;line-height:1.6">Hola ${esc(first)}, gracias por cotizar con Colmedikal. Estos son los datos de tu solicitud:</p>
+  const hasPlan = !!d.plan;
+  const title = hasPlan ? `Tu cotización ${d.plan.split(' — ')[0]}` : 'Recibimos tu solicitud';
+  const intro = hasPlan
+    ? `Hola ${esc(first)}, gracias por cotizar con Colmedikal. Estos son los datos de tu solicitud:`
+    : `Hola ${esc(first)}, hemos recibido tu solicitud. Nuestro equipo de ventas se comunicará contigo para darte más detalles.`;
+  const body = `<p style="font-size:14px;color:#334155;line-height:1.6">${intro}</p>
 <table width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 20px">${rows([
-    ['Código de cotización', d.code],
-    ['Plan', d.plan || 'Por definir con tu asesor'],
+    ['Código de solicitud', d.code],
+    ['Plan', d.plan],
     ['Valor mensual referencial', d.price > 0 ? money(d.price) : ''],
     ['Personas a cubrir', d.members],
     ['Provincia', d.province],
   ])}</table>
-${d.plan && findPlan(d) ? '<p style="font-size:14px;color:#334155;line-height:1.6">Adjuntamos en PDF la información de tu plan para que la tengas siempre a mano.</p>' : ''}
-<p style="font-size:14px;color:#334155;line-height:1.6">Un asesor de afiliación se pondrá en contacto contigo para confirmar tu cotización. Si prefieres adelantarte, escríbenos por WhatsApp indicando tu código <b>${esc(d.code)}</b>.</p>
-<p style="text-align:center;margin:24px 0"><a href="${WHATSAPP_URL}?text=${encodeURIComponent(`Hola, mi código de cotización es ${d.code}`)}" style="background:#0d9488;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;font-size:14px">Escribir por WhatsApp</a></p>`;
+${hasPlan && findPlan(d) ? '<p style="font-size:14px;color:#334155;line-height:1.6">Adjuntamos en PDF la información de tu plan para que la tengas siempre a mano.</p>' : ''}
+<p style="font-size:14px;color:#334155;line-height:1.6">${hasPlan ? 'Un asesor de afiliación se pondrá en contacto contigo para confirmar tu cotización. ' : ''}Si prefieres adelantarte, escríbenos por WhatsApp indicando tu código <b>${esc(d.code)}</b>.</p>
+<p style="text-align:center;margin:24px 0"><a href="${WHATSAPP_URL}?text=${encodeURIComponent(`Hola, mi código de solicitud es ${d.code}`)}" style="background:#0d9488;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold;font-size:14px">Escribir por WhatsApp</a></p>`;
   return { subject: `${title} · ${d.code}`, html: layout(title, body) };
 }
 

@@ -1595,7 +1595,7 @@ async function startServer() {
           },
           contactPoint: [
             { '@type': 'ContactPoint', telephone: '+593-2-2567191', contactType: 'customer service', areaServed: 'EC', availableLanguage: 'Spanish' },
-            { '@type': 'ContactPoint', telephone: '+593-98-7028756', contactType: 'customer service', contactOption: 'TollFree', areaServed: 'EC', availableLanguage: 'Spanish' },
+            { '@type': 'ContactPoint', telephone: '+593-99-4546328', contactType: 'customer service', contactOption: 'TollFree', areaServed: 'EC', availableLanguage: 'Spanish' },
           ],
           areaServed: [
             { '@type': 'City', name: 'Quito' }, { '@type': 'City', name: 'Guayaquil' },

@@ -40,7 +40,7 @@ export default function Header() {
     { id: 'horario', content: <span>🕒 Lunes a Viernes 08:30 - 18:30</span> },
     { id: 'presencia', content: <span>📍 Presencia en UIO, GYE, CUE y todo el país</span> },
     { id: 'tel', content: <a href="tel:022567191" className="hover:text-white transition-colors">📞 02-2567191</a> },
-    { id: 'whatsapp', content: <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="hover:text-emerald-450 text-emerald-400 transition-colors">💬 WhatsApp: 098 702 8756</a> },
+    { id: 'whatsapp', content: <a href="https://wa.me/593994546328" target="_blank" rel="noreferrer" className="hover:text-emerald-450 text-emerald-400 transition-colors">💬 WhatsApp: 099 454 6328</a> },
     { id: 'redes', content: <span className="flex items-center gap-4">Síguenos <SocialLinks className="text-slate-300 hover:text-white" iconClassName="w-4 h-4" /></span> }
   ];
 
@@ -140,7 +140,7 @@ export default function Header() {
         <div className="flex items-center gap-4">
           <a href="tel:022567191" className="hover:text-white transition-colors">📞 02-2567191</a>
           <span className="text-slate-700">|</span>
-          <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="hover:text-emerald-450 text-emerald-400 transition-colors">💬 WhatsApp: 098 702 8756</a>
+          <a href="https://wa.me/593994546328" target="_blank" rel="noreferrer" className="hover:text-emerald-450 text-emerald-400 transition-colors">💬 WhatsApp: 099 454 6328</a>
           <span className="text-slate-700">|</span>
           <span className="flex items-center gap-2.5">
             <SocialLinks className="text-slate-400 hover:text-white transition-colors" iconClassName="w-3.5 h-3.5" />

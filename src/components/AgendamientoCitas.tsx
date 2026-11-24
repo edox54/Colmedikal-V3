@@ -305,7 +305,7 @@ export default function AgendamientoCitas({ setCurrentPage, embedded, onBooked }
       });
     } catch {
       // Never show a confirmation for a request that wasn't saved
-      setSubmitError('No pudimos registrar tu solicitud. Intenta de nuevo en unos minutos o escríbenos por WhatsApp al 098 702 8756.');
+      setSubmitError('No pudimos registrar tu solicitud. Intenta de nuevo en unos minutos o escríbenos por WhatsApp al 099 454 6328.');
       setIsSubmitting(false);
       return;
     }
@@ -681,7 +681,7 @@ export default function AgendamientoCitas({ setCurrentPage, embedded, onBooked }
                 </a>
               ) : (
                 <a href="tel:022567191" className="block text-sm font-black text-[#0C4169] font-mono hover:underline">
-                  📞 02-2567191 | 💬 WhatsApp: 098 702 8756
+                  📞 02-2567191 | 💬 WhatsApp: 099 454 6328
                 </a>
               )}
             </div>

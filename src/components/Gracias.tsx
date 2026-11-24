@@ -43,9 +43,9 @@ export default function Gracias() {
           <Phone className="w-5 h-5 text-emerald-600 shrink-0" />
           <p className="text-xs text-emerald-800">
             ¿Necesitas ayuda inmediata? Escríbenos por WhatsApp al{' '}
-            <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="font-bold underline">
-              098 702 8756
-            </a>{' '}
+            <a href="https://wa.me/593994546328" target="_blank" rel="noreferrer" className="font-bold underline">
+              099 454 6328
+            </a>{" "}(o al <a href="https://wa.me/593987028756" target="_blank" rel="noreferrer" className="font-bold underline">098 702 8756</a>){" "}
             o llama al <a href="tel:022567191" className="font-bold underline">02-2567191</a>.
           </p>
         </div>
