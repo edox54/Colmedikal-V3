@@ -831,74 +831,17 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const addLead = async (quote: QuoteState, estimatedPrice: number) => {
     // Attach where this visitor came from (captured on page load — see
     // src/utils/attribution.ts). Only used when the quote doesn't already
-    // carry one, so this stays first-touch across the duplicate-merge path below.
+    // carry one, so this stays first-touch when a later step updates the same quote.
     const quoteWithSource: QuoteState = { ...quote, source: quote.source ?? getStoredAttribution() };
 
-    // --- Duplicate detection: match on cédula, phone OR email ---
-    // Local pass covers admin leads + this browser's own submissions.
-    const normalize = (s?: string) => s?.toLowerCase().replace(/\s/g, '').trim() || '';
-    const allLeads = [...leads, ...localLeads];
-    const nEmail = normalize(quote.email);
-    const nPhone = normalize(quote.phone);
-    const nDoc = normalize(quote.docNumber);
-    const matches = allLeads.filter(l => {
-      const eEmail = normalize(l.quoteData?.email);
-      const ePhone = normalize(l.quoteData?.phone);
-      const eDoc = normalize(l.quoteData?.docNumber);
-      return (eEmail && nEmail && eEmail === nEmail) ||
-             (ePhone && nPhone && ePhone === nPhone) ||
-             (eDoc && nDoc && eDoc === nDoc);
-    });
-    let existing = matches[0];
-    // Codes from every matching prior request (deduped), so the UI can show them
-    const previousCodes = Array.from(new Set(
-      matches.map(m => m.quoteData?.leadCode).filter((c): c is string => !!c)
-    ));
-
-    // Cross-device pass: ask the same-origin server dedup index (server.ts) for
-    // prior requests with these identifiers from ANY device/browser. Fail-open.
-    let serverCodes: string[] = [];
-    let serverDuplicate = false;
-    let serverConfigured = false; // only trust a "not a duplicate" answer if the lookup actually ran
-    if (!token) {
-      try {
-        const r = await fetch('/api/leads/lookup', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: quote.email, phone: quote.phone, docNumber: quote.docNumber }),
-        });
-        if (r.ok) {
-          const j = await r.json();
-          serverDuplicate = !!j.isDuplicate;
-          serverConfigured = j.configured !== false;
-          if (Array.isArray(j.codes)) serverCodes = j.codes.filter((c: unknown): c is string => typeof c === 'string');
-        }
-      } catch { /* fail-open: never block a legitimate lead on a lookup glitch */ }
-    }
-
-    // The server excludes admin-deleted leads (see /api/leads/lookup in
-    // server.ts); this browser's own localLeads cache does not — it's never
-    // pruned when a lead is deleted elsewhere. So if the server successfully
-    // checked and found no duplicate, a stale local-only match (e.g. a lead
-    // that was deleted after this same browser originally submitted it) must
-    // not resurrect it as "ya tienes una cotización" forever.
-    if (existing && serverConfigured && !serverDuplicate) {
-      const staleId = existing.id;
-      setLocalLeads(prev => {
-        const pruned = prev.filter(l => l.id !== staleId);
-        try { localStorage.setItem('colmedikal_local_leads', JSON.stringify(pruned)); } catch {}
-        return pruned;
-      });
-      existing = undefined;
-    }
+    // Every submission is a new quote, even from a returning contact. The only thing that
+    // updates an existing lead is a later step of the SAME quote (same code: plan selection).
+    const existing = [...leads, ...localLeads].find(l => !!quote.leadCode && l.quoteData?.leadCode === quote.leadCode);
 
     if (existing) {
-      // Preserve the ORIGINAL quote code so the reference stays stable across resubmissions
-      const preservedCode = existing.quoteData?.leadCode || quote.leadCode;
-      // Preserve the ORIGINAL attribution too — whoever first brought this person
-      // in keeps the credit, even if they come back later via a direct visit.
+      // Preserve the ORIGINAL attribution — the first touch of this quote keeps the credit
       const preservedSource = existing.quoteData?.source || quoteWithSource.source;
-      const mergedQuote: QuoteState = { ...quoteWithSource, leadCode: preservedCode, source: preservedSource };
+      const mergedQuote: QuoteState = { ...quoteWithSource, source: preservedSource };
       const updated: LeadQuote = {
         ...existing,
         timestamp: new Date().toISOString(),
@@ -906,12 +849,6 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         estimatedPrice,
         // Keep existing status — don't reset to 'Nuevo Plan' if already progressed
       };
-      // DB codes (serverCodes) first — they're the source of truth, so the code
-      // shown matches what the admin sees; local codes only as fallback.
-      const dupCodes = Array.from(new Set(
-        [...serverCodes, preservedCode, ...previousCodes].filter((c): c is string => !!c)
-      ));
-
       if (!token) {
         // Persist the selected plan name so the 10s poll doesn't overwrite it
         // (this browser-local override only helps THIS browser — see the
@@ -950,7 +887,7 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             });
           } catch { /* silent — localStorage override above still keeps this browser correct */ }
         }
-        return { ...updated, isDuplicate: true, previousCodes: dupCodes };
+        return updated;
       }
 
       setIsLoading(true);
@@ -960,7 +897,7 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           estimated_price: estimatedPrice,
         }, token);
         await fetchAllData(token);
-        return { ...updated, isDuplicate: true, previousCodes: dupCodes };
+        return updated;
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error updating lead');
         throw err;
@@ -969,21 +906,7 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
     }
 
-    // Cross-device duplicate: the real DB already has this person (from another
-    // device), but we have no local lead to upsert. Don't create a new one —
-    // surface the prior code(s) from the DB and stop.
-    if (!token && (serverDuplicate || serverCodes.length > 0)) {
-      const stub: LeadQuote = {
-        id: 'remote-dup',
-        timestamp: new Date().toISOString(),
-        quoteData: { ...quoteWithSource, leadCode: serverCodes[0] || quote.leadCode },
-        estimatedPrice,
-        status: 'Nuevo Plan',
-      };
-      return { ...stub, isDuplicate: true, previousCodes: serverCodes };
-    }
-
-    // --- No duplicate found: create new lead ---
+    // --- New quote ---
     // Public submission path — save to API (public endpoint) + localStorage fallback
     if (!token) {
       const localId = 'local-' + Date.now();
@@ -1014,9 +937,7 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           });
         }
       } catch { /* silent fail — localStorage already captured it */ }
-      // No separate index needed: the lead now lives in the real DB, so the next
-      // /api/leads/lookup (which reads that DB) will find it automatically.
-      return { ...newLead, isDuplicate: false, previousCodes: [] as string[] };
+      return newLead;
     }
 
     setIsLoading(true);
@@ -1028,7 +949,7 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }, token);
       await fetchAllData(token);
       setError(null);
-      return { ...result, isDuplicate: false, previousCodes: [] as string[] };
+      return result;
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to add lead';
       setError(message);
@@ -1214,7 +1135,7 @@ export const ColmedikalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       // API may not support DELETE — override layer keeps it deleted locally
     }
     try {
-      // Authoritative: /api/leads/lookup and the AdminPanel (any browser/device)
+      // Authoritative: the server and the AdminPanel (any browser/device)
       // both check this instead of relying on the DELETE above actually sticking.
       await fetch('/api/admin/delete-lead', {
         method: 'POST',

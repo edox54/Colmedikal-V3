@@ -259,15 +259,11 @@ async function startServer() {
   });
 
   // ==================== CROSS-DEVICE LEAD DEDUP (reads the real DB) ====================
-  // Anonymous duplicate detection must consult the real leads database. The public
-  // API exposes no lead-read endpoint, so this server authenticates to the admin API
-  // with credentials from env (API_ADMIN_EMAIL / API_ADMIN_PASSWORD), fetches leads,
-  // and matches by email / phone / cédula — returning the quote code STORED IN THE DB
-  // (single source of truth, so the code shown always matches what the admin sees).
-  // Token and lead list are cached to avoid hammering the API. Fails open so a lookup
-  // glitch never blocks a legitimate lead.
+  // The public API exposes no lead-read endpoint, so this server authenticates to the admin
+  // API with credentials from env (API_ADMIN_EMAIL / API_ADMIN_PASSWORD) and reads leads
+  // (quote notifications, client portal). Token and lead list are cached.
   // SECURITY: these env creds grant full admin API access from the web server. Prefer a
-  // dedicated limited/read-only admin user, or a purpose-built dedup endpoint on the API.
+  // dedicated limited/read-only admin user.
   const API_ADMIN_EMAIL = process.env.API_ADMIN_EMAIL;
   const API_ADMIN_PASSWORD = process.env.API_ADMIN_PASSWORD;
   const normId = (s: unknown) =>
@@ -352,47 +348,6 @@ async function startServer() {
       return null; // caller falls back to getLeads()'s scan
     }
   };
-
-  app.post('/api/leads/lookup', express.json(), async (req, res) => {
-    try {
-      if (!API_ADMIN_EMAIL || !API_ADMIN_PASSWORD) {
-        return res.json({ isDuplicate: false, codes: [], configured: false });
-      }
-      const nEmail = normId(req.body?.email), nPhone = normId(req.body?.phone), nDoc = normId(req.body?.docNumber);
-      if (!nEmail && !nPhone && !nDoc) return res.json({ isDuplicate: false, codes: [] });
-
-      // Force-fresh, not the 20s cache: this check runs right after a customer
-      // creates their initial lead and then, seconds later, picks a specific
-      // plan — a stale cache here would say "not a duplicate" for a lead that
-      // very much exists, and the frontend now trusts that answer enough to
-      // prune its own local match and create a second lead instead of merging
-      // (that's exactly how two records for the same person, seconds apart,
-      // showed up in the DB). Dedup correctness matters more here than the
-      // cache's minor savings.
-      const leads = await getLeads(true);
-      const deleted = loadDeletedLeads();
-      const codes = new Set<string>();
-      let matched = false;
-      for (const l of leads) {
-        if (deleted[String(l.id)]) continue; // admin deleted this — don't resurrect it as a "duplicate"
-        let qd: any = l.quote_data ?? l.quoteData;
-        if (typeof qd === 'string') { try { qd = JSON.parse(qd); } catch { qd = {}; } }
-        qd = qd || {};
-        const e = normId(qd.email), p = normId(qd.phone), d = normId(qd.docNumber);
-        if ((nEmail && e && e === nEmail) || (nPhone && p && p === nPhone) || (nDoc && d && d === nDoc)) {
-          matched = true;
-          if (qd.leadCode) codes.add(qd.leadCode);
-        }
-      }
-      res.json({ isDuplicate: matched, codes: Array.from(codes) });
-    } catch (e) {
-      console.error('[lead-lookup]', e);
-      // fail-open, but flagged as unconfirmed so callers (e.g. the frontend's
-      // stale-local-cache pruning) don't mistake "couldn't check" for "checked,
-      // no duplicate" — those need different handling.
-      res.json({ isDuplicate: false, codes: [], configured: false });
-    }
-  });
 
   // ==================== PORTAL DE AFILIADOS (cédula + contraseña) ====================
   // Clients are leads with status 'Cierre Efectivo'. An admin sets a password for a
@@ -495,10 +450,8 @@ async function startServer() {
   // Same non-persistence issue, but for deletion: DELETE /api/admin/leads/{id}
   // on the external API doesn't reliably persist either, and the admin's
   // client-side "hide it locally" override only works in that one browser.
-  // The real record survives, so /api/leads/lookup (used by anonymous
-  // Cotizador submissions) kept matching it and reporting a false "ya tienes
-  // una cotización" — this store is what that endpoint now checks to exclude
-  // truly-deleted leads, and what the AdminPanel reads to hide them everywhere.
+  // The real record survives, so this store is what the server and the AdminPanel read
+  // to exclude truly-deleted leads everywhere.
   const DELETED_LEADS_FILE = path.join(PORTAL_DATA_DIR, 'deleted-lead-ids.json');
   type DeletedLeadsStore = Record<string, number>; // leadId -> deletedAt
   function loadDeletedLeads(): DeletedLeadsStore {
@@ -1042,7 +995,7 @@ async function startServer() {
       const deleted = loadDeletedLeads();
       const find = (list: any[]) => list.find(l => !deleted[String(l.id)] && parseQuoteData(l).leadCode === code);
       // The lead was created a moment ago — usually AFTER the cache was last
-      // refreshed by /api/leads/lookup — so on a miss always refresh, then retry
+      // refreshed — so on a miss always refresh, then retry
       // once more in case the API is slow to expose the new row.
       let lead = find(await getLeads());
       for (let i = 0; !lead && i < 2; i++) {
@@ -1236,7 +1189,7 @@ async function startServer() {
 
   // Admin: authoritative delete. Called alongside the existing external-API
   // DELETE attempt (see deleteLead in ColmedikalContext) — this is what
-  // actually sticks, both for /api/leads/lookup's dedup check and for the
+  // actually sticks, both for the server's lead reads and for the
   // AdminPanel across any browser/device.
   app.post('/api/admin/delete-lead', express.json(), async (req, res) => {
     try {

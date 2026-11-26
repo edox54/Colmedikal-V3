@@ -122,7 +122,6 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showResultScreen, setShowResultScreen] = useState(false);
   const [leadCode, setLeadCode] = useState('');
-  const [duplicateCodes, setDuplicateCodes] = useState<string[]>([]);
   const [assignedRep, setAssignedRep] = useState('');
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
@@ -249,7 +248,7 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
       // the backend to show "sin plan seleccionado" for people who did pick one.
       const preselectedPlan = PLAN_SELECTION_ENABLED && preselectedPlanId ? plansComparativo.find(p => p.id === preselectedPlanId) : undefined;
       const estimatedPrice = calculateDynamicPrice(preselectedPlan ? preselectedPlan.basePrice : (plansComparativo.find(p => p.id === 'proteccion')?.basePrice ?? 14));
-      const result = await addLead({
+      await addLead({
         fullName: `${firstName} ${lastName}`,
         email: email,
         phone: phone,
@@ -266,11 +265,8 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
         province,
       }, estimatedPrice);
 
-      // On a duplicate, keep the ORIGINAL reference code and surface the prior code(s)
-      const finalCode = result?.isDuplicate ? (result.previousCodes?.[0] || result.quoteData?.leadCode || code) : code;
-      setDuplicateCodes(result?.isDuplicate ? result.previousCodes || [] : []);
-      setLeadCode(finalCode);
-      notifyLead(finalCode, preselectedPlan?.id || '');
+      setLeadCode(code);
+      notifyLead(code, preselectedPlan?.id || '');
 
       // A plan chosen before arriving here must lead exclusively to that plan's
       // checkout — never back into the 3-plan comparison, to avoid confusion
@@ -867,11 +863,6 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
         ) : !PLAN_SELECTION_ENABLED ? (
           /* Selección de planes desactivada: solo se confirma la recepción de la solicitud */
           <div className="max-w-xl mx-auto bg-white p-8 sm:p-10 rounded-3xl border border-slate-205 shadow-xl text-center space-y-5" id="cotizador-thanks-module">
-            {duplicateCodes.length > 0 && (
-              <p className="text-xs text-amber-800 bg-amber-50 border border-amber-300 rounded-xl p-3">
-                Ya teníamos una solicitud con estos datos de contacto. Tu código de cotización es <strong>{duplicateCodes[0]}</strong>.
-              </p>
-            )}
             <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
               <Check className="w-7 h-7 stroke-[3]" />
             </div>
@@ -904,32 +895,6 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
           /* RESULT DISPLAY SCREEN GRID MODULE WITH DYNAMIC CRM FEEDBACK LOGS */
           <div className="space-y-8 animate-in zoom-in-95 duration-400" id="cotizador-results-module">
 
-            {/* Duplicate-request notice */}
-            {duplicateCodes.length > 0 && (
-              <div className="bg-amber-50 border border-amber-300 rounded-2xl p-5 flex items-start gap-4" id="cotizador-duplicate-notice">
-                <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                  <AlertCircle className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-amber-900">Ya tienes una solicitud registrada</h3>
-                  <p className="text-xs text-amber-800 leading-relaxed">
-                    Detectamos que enviaste una cotización anteriormente con estos mismos datos de contacto.
-                    No creamos un registro nuevo para evitar duplicados. Tu {duplicateCodes.length > 1 ? 'códigos de cotización son' : 'código de cotización es'}:
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {duplicateCodes.map(c => (
-                      <span key={c} className="bg-white px-3 py-1 rounded-lg text-xs font-mono font-bold text-amber-900 border border-amber-200">
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-[11px] text-amber-700 pt-1">
-                    Un asesor dará seguimiento a tu solicitud existente. Si necesitas ayuda inmediata, escríbenos por WhatsApp al 099 454 6328.
-                  </p>
-                </div>
-              </div>
-            )}
-
             {/* Header top banner */}
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-205 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
               <div className="space-y-1 font-sans">
@@ -955,7 +920,6 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
                     setQuoteStep(1);
                     setSelectedPlanToBuy(null);
                     setCheckoutStep(1);
-                    setDuplicateCodes([]);
                   }}
                   className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition duration-200 cursor-pointer"
                 >

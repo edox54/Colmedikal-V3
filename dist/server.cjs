@@ -2520,40 +2520,6 @@ async function startServer() {
       return null;
     }
   };
-  app.post("/api/leads/lookup", import_express7.default.json(), async (req, res) => {
-    try {
-      if (!API_ADMIN_EMAIL || !API_ADMIN_PASSWORD) {
-        return res.json({ isDuplicate: false, codes: [], configured: false });
-      }
-      const nEmail = normId2(req.body?.email), nPhone = normId2(req.body?.phone), nDoc = normId2(req.body?.docNumber);
-      if (!nEmail && !nPhone && !nDoc) return res.json({ isDuplicate: false, codes: [] });
-      const leads = await getLeads(true);
-      const deleted = loadDeletedLeads();
-      const codes = /* @__PURE__ */ new Set();
-      let matched = false;
-      for (const l of leads) {
-        if (deleted[String(l.id)]) continue;
-        let qd = l.quote_data ?? l.quoteData;
-        if (typeof qd === "string") {
-          try {
-            qd = JSON.parse(qd);
-          } catch {
-            qd = {};
-          }
-        }
-        qd = qd || {};
-        const e = normId2(qd.email), p = normId2(qd.phone), d = normId2(qd.docNumber);
-        if (nEmail && e && e === nEmail || nPhone && p && p === nPhone || nDoc && d && d === nDoc) {
-          matched = true;
-          if (qd.leadCode) codes.add(qd.leadCode);
-        }
-      }
-      res.json({ isDuplicate: matched, codes: Array.from(codes) });
-    } catch (e) {
-      console.error("[lead-lookup]", e);
-      res.json({ isDuplicate: false, codes: [], configured: false });
-    }
-  });
   const PORTAL_HASH_ITERATIONS = 21e4;
   const PORTAL_HASH_KEYLEN = 32;
   const PORTAL_HASH_DIGEST = "sha256";
