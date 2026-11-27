@@ -88,8 +88,8 @@ var require_post_prepagada_jovenes = __commonJS({
 // server.ts
 var import_config = require("dotenv/config");
 var import_express7 = __toESM(require("express"), 1);
-var import_path6 = __toESM(require("path"), 1);
-var import_fs6 = __toESM(require("fs"), 1);
+var import_path7 = __toESM(require("path"), 1);
+var import_fs7 = __toESM(require("fs"), 1);
 var import_https2 = __toESM(require("https"), 1);
 var import_vite = require("vite");
 var import_jsonwebtoken = __toESM(require("jsonwebtoken"), 1);
@@ -2251,6 +2251,22 @@ function postToKeos(code, payload) {
   });
 }
 
+// src/server/quoteSeq.ts
+var import_fs6 = __toESM(require("fs"), 1);
+var import_path6 = __toESM(require("path"), 1);
+function nextQuoteCode(dir) {
+  import_fs6.default.mkdirSync(dir, { recursive: true });
+  let n = import_fs6.default.readdirSync(dir).reduce((max, f) => Math.max(max, Number(f) || 0), 0);
+  for (; ; ) {
+    try {
+      import_fs6.default.writeFileSync(import_path6.default.join(dir, String(++n)), "", { flag: "wx" });
+      return "COT-" + String(n).padStart(6, "0");
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+    }
+  }
+}
+
 // server.ts
 function httpsGetJson(url, timeoutMs = 4e3) {
   return new Promise((resolve, reject) => {
@@ -2370,7 +2386,7 @@ async function startServer() {
   app.get("/api/version", (req, res) => {
     try {
       const { execSync } = require("child_process");
-      const metaRaw = import_fs6.default.readFileSync(import_path6.default.join(process.cwd(), "metadata.json"), "utf-8");
+      const metaRaw = import_fs7.default.readFileSync(import_path7.default.join(process.cwd(), "metadata.json"), "utf-8");
       const meta = JSON.parse(metaRaw);
       const deployVersion = meta.deployVersion || "1.0";
       const gitCommit = execSync("git rev-parse --short HEAD", { encoding: "utf-8", cwd: process.cwd() }).trim();
@@ -2523,44 +2539,44 @@ async function startServer() {
   const PORTAL_HASH_ITERATIONS = 21e4;
   const PORTAL_HASH_KEYLEN = 32;
   const PORTAL_HASH_DIGEST = "sha256";
-  const PORTAL_DATA_DIR = import_path6.default.join(process.cwd(), "data");
-  const PORTAL_CREDS_FILE = import_path6.default.join(PORTAL_DATA_DIR, "portal-credentials.json");
-  const PAYMENT_OVERRIDES_FILE = import_path6.default.join(PORTAL_DATA_DIR, "payment-status-overrides.json");
+  const PORTAL_DATA_DIR = import_path7.default.join(process.cwd(), "data");
+  const PORTAL_CREDS_FILE = import_path7.default.join(PORTAL_DATA_DIR, "portal-credentials.json");
+  const PAYMENT_OVERRIDES_FILE = import_path7.default.join(PORTAL_DATA_DIR, "payment-status-overrides.json");
   function loadPaymentOverrides() {
     try {
-      return JSON.parse(import_fs6.default.readFileSync(PAYMENT_OVERRIDES_FILE, "utf8"));
+      return JSON.parse(import_fs7.default.readFileSync(PAYMENT_OVERRIDES_FILE, "utf8"));
     } catch {
       return {};
     }
   }
   function savePaymentOverrides(store) {
-    import_fs6.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
-    import_fs6.default.writeFileSync(PAYMENT_OVERRIDES_FILE, JSON.stringify(store));
+    import_fs7.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
+    import_fs7.default.writeFileSync(PAYMENT_OVERRIDES_FILE, JSON.stringify(store));
   }
   function loadPortalCreds() {
     try {
-      return JSON.parse(import_fs6.default.readFileSync(PORTAL_CREDS_FILE, "utf8"));
+      return JSON.parse(import_fs7.default.readFileSync(PORTAL_CREDS_FILE, "utf8"));
     } catch {
       return {};
     }
   }
   function savePortalCreds(store) {
-    import_fs6.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
-    import_fs6.default.writeFileSync(PORTAL_CREDS_FILE, JSON.stringify(store));
+    import_fs7.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
+    import_fs7.default.writeFileSync(PORTAL_CREDS_FILE, JSON.stringify(store));
   }
-  const CLIENT_ADDRESS_FILE = import_path6.default.join(PORTAL_DATA_DIR, "client-address-overrides.json");
+  const CLIENT_ADDRESS_FILE = import_path7.default.join(PORTAL_DATA_DIR, "client-address-overrides.json");
   function loadClientAddresses() {
     try {
-      return JSON.parse(import_fs6.default.readFileSync(CLIENT_ADDRESS_FILE, "utf8"));
+      return JSON.parse(import_fs7.default.readFileSync(CLIENT_ADDRESS_FILE, "utf8"));
     } catch {
       return {};
     }
   }
   function saveClientAddresses(store) {
-    import_fs6.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
-    import_fs6.default.writeFileSync(CLIENT_ADDRESS_FILE, JSON.stringify(store));
+    import_fs7.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
+    import_fs7.default.writeFileSync(CLIENT_ADDRESS_FILE, JSON.stringify(store));
   }
-  const LEAD_PLAN_FILE = import_path6.default.join(PORTAL_DATA_DIR, "lead-plan-overrides.json");
+  const LEAD_PLAN_FILE = import_path7.default.join(PORTAL_DATA_DIR, "lead-plan-overrides.json");
   const PLAN_CATALOG = {
     inicio: { name: "Plan Inicio 2K", basePrice: 10 },
     proteccion: { name: "Plan Protecci\xF3n 3K", basePrice: 14 },
@@ -2568,38 +2584,38 @@ async function startServer() {
   };
   function loadLeadPlanOverrides() {
     try {
-      return JSON.parse(import_fs6.default.readFileSync(LEAD_PLAN_FILE, "utf8"));
+      return JSON.parse(import_fs7.default.readFileSync(LEAD_PLAN_FILE, "utf8"));
     } catch {
       return {};
     }
   }
   function saveLeadPlanOverrides(store) {
-    import_fs6.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
-    import_fs6.default.writeFileSync(LEAD_PLAN_FILE, JSON.stringify(store));
+    import_fs7.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
+    import_fs7.default.writeFileSync(LEAD_PLAN_FILE, JSON.stringify(store));
   }
-  const CONTRACT_NUMBERS_FILE = import_path6.default.join(PORTAL_DATA_DIR, "client-contract-numbers.json");
+  const CONTRACT_NUMBERS_FILE = import_path7.default.join(PORTAL_DATA_DIR, "client-contract-numbers.json");
   function loadContractNumbers() {
     try {
-      return JSON.parse(import_fs6.default.readFileSync(CONTRACT_NUMBERS_FILE, "utf8"));
+      return JSON.parse(import_fs7.default.readFileSync(CONTRACT_NUMBERS_FILE, "utf8"));
     } catch {
       return {};
     }
   }
   function saveContractNumbers(store) {
-    import_fs6.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
-    import_fs6.default.writeFileSync(CONTRACT_NUMBERS_FILE, JSON.stringify(store));
+    import_fs7.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
+    import_fs7.default.writeFileSync(CONTRACT_NUMBERS_FILE, JSON.stringify(store));
   }
-  const DELETED_LEADS_FILE = import_path6.default.join(PORTAL_DATA_DIR, "deleted-lead-ids.json");
+  const DELETED_LEADS_FILE = import_path7.default.join(PORTAL_DATA_DIR, "deleted-lead-ids.json");
   function loadDeletedLeads() {
     try {
-      return JSON.parse(import_fs6.default.readFileSync(DELETED_LEADS_FILE, "utf8"));
+      return JSON.parse(import_fs7.default.readFileSync(DELETED_LEADS_FILE, "utf8"));
     } catch {
       return {};
     }
   }
   function saveDeletedLeads(store) {
-    import_fs6.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
-    import_fs6.default.writeFileSync(DELETED_LEADS_FILE, JSON.stringify(store));
+    import_fs7.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
+    import_fs7.default.writeFileSync(DELETED_LEADS_FILE, JSON.stringify(store));
   }
   function hashPortalPassword(password, saltHex) {
     const salt = saltHex || import_crypto6.default.randomBytes(16).toString("hex");
@@ -3023,7 +3039,7 @@ async function startServer() {
       res.status(500).json({ success: false, message: "Error interno" });
     }
   });
-  const LEAD_MAIL_FILE = import_path6.default.join(PORTAL_DATA_DIR, "lead-mail-sent.json");
+  const LEAD_MAIL_FILE = import_path7.default.join(PORTAL_DATA_DIR, "lead-mail-sent.json");
   let leadsRefresh = null;
   const refreshLeadsShared = () => leadsRefresh ||= getLeads(true).finally(() => {
     leadsRefresh = null;
@@ -3058,6 +3074,14 @@ async function startServer() {
       createdAt: lead.created_at || lead.timestamp
     };
   };
+  app.post("/api/leads/next-code", (_req, res) => {
+    try {
+      res.json({ success: true, code: nextQuoteCode(import_path7.default.join(PORTAL_DATA_DIR, "quote-seq")) });
+    } catch (e) {
+      console.error("[quote-seq]", e);
+      res.status(500).json({ success: false });
+    }
+  });
   app.post("/api/leads/notify", import_express7.default.json(), async (req, res) => {
     try {
       if (!mailer) return res.json({ success: false, configured: false });
@@ -3090,15 +3114,15 @@ async function startServer() {
       const { plan } = d;
       let sent = {};
       try {
-        sent = JSON.parse(import_fs6.default.readFileSync(LEAD_MAIL_FILE, "utf8"));
+        sent = JSON.parse(import_fs7.default.readFileSync(LEAD_MAIL_FILE, "utf8"));
       } catch {
       }
       const key = `${code}|${plan}`;
       if (sent[key]) return res.json({ success: true, skipped: true });
       const isNew = !Object.keys(sent).some((k) => k.startsWith(code + "|"));
       sent[key] = Date.now();
-      import_fs6.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
-      import_fs6.default.writeFileSync(LEAD_MAIL_FILE, JSON.stringify(sent));
+      import_fs7.default.mkdirSync(PORTAL_DATA_DIR, { recursive: true });
+      import_fs7.default.writeFileSync(LEAD_MAIL_FILE, JSON.stringify(sent));
       const client = clientMail(d);
       const team = teamMail(d, isNew);
       void sendLeadToKeos(d, isNew);
@@ -3111,7 +3135,7 @@ async function startServer() {
       });
       if (results.every((r) => r.status === "rejected")) {
         delete sent[key];
-        import_fs6.default.writeFileSync(LEAD_MAIL_FILE, JSON.stringify(sent));
+        import_fs7.default.writeFileSync(LEAD_MAIL_FILE, JSON.stringify(sent));
         return res.status(502).json({ success: false, message: "No se pudo enviar" });
       }
       if (results[0].status === "fulfilled") logActivity(String(lead.id), "email", `Cotizaci\xF3n enviada autom\xE1ticamente a ${d.email}${plan ? ` (${plan})` : ""}`);
@@ -3307,8 +3331,8 @@ async function startServer() {
       res.status(500).json({ success: false, message: "Error interno" });
     }
   });
-  const distPath = import_path6.default.join(process.cwd(), "dist");
-  const hasDist = import_fs6.default.existsSync(import_path6.default.join(distPath, "index.html"));
+  const distPath = import_path7.default.join(process.cwd(), "dist");
+  const hasDist = import_fs7.default.existsSync(import_path7.default.join(distPath, "index.html"));
   const isProd = process.env.NODE_ENV === "production" || hasDist;
   if (!isProd) {
     const vite = await (0, import_vite.createServer)({
@@ -3501,7 +3525,7 @@ ${[...staticUrls, ...extraUrls, ...blogUrls].join("\n")}
         keywords: ov.keywords || base.keywords,
         og_image: base.og_image
       };
-      let html = import_fs6.default.readFileSync(import_path6.default.join(distPath, "index.html"), "utf8");
+      let html = import_fs7.default.readFileSync(import_path7.default.join(distPath, "index.html"), "utf8");
       html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc2(meta.title)}</title>`);
       const ogType = pathname.startsWith("/blog/") && pathname !== "/blog" ? "article" : "website";
       const inject = `

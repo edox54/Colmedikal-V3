@@ -239,7 +239,11 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
       // Assign executive based on plan type and region
       const repName = 'Dra. Patricia Franco (Asesora de Afiliación)';
 
-      const code = 'COT-' + Math.floor(Math.random() * 900000 + 100000);
+      // Consecutive code from the server. If it can't be reached, never lose the lead:
+      // fall back to a random 9xxxxx code, outside the consecutive range.
+      const code: string = await fetch('/api/leads/next-code', { method: 'POST' })
+        .then(r => r.json()).then(j => { if (!j.code) throw new Error('sin código'); return j.code; })
+        .catch(() => 'COT-' + Math.floor(Math.random() * 100000 + 900000));
       setAssignedRep(repName);
 
       // If the user already chose a specific plan (homepage cards, footer links),

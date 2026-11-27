@@ -4,6 +4,8 @@
 # Pulls the deployed branch only when GitHub has a new commit, then restarts the Node app.
 # dist/ is built locally and committed — never build here (CloudLinux LVE kills `vite build`).
 set -u
+# cron runs with a minimal PATH: cloudlinux-selector lives in /sbin
+export PATH="$PATH:/sbin:/usr/sbin"
 APP=colmedikal.com
 DIR="$HOME/$APP"
 BRANCH=security/jwt-tokens-and-hardening

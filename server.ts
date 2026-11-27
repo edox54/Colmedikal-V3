@@ -15,6 +15,7 @@ import { registerClientRoutes } from './src/server/clients';
 import { registerAppointmentRoutes, mergeAppointment } from './src/server/appointments';
 import { BLOG_POSTS } from './src/data/blogData';
 import { sendLeadToKeos, sendContactToKeos } from './src/server/keos';
+import { nextQuoteCode } from './src/server/quoteSeq';
 import { mailer, MAIL_FROM, LEAD_NOTIFY_TO, layout, rows, CLIENT_REPLY_TO, sendEach, clientMail, teamMail, quotePdfAttachment, type LeadMailData } from './src/server/leadMail';
 
 // GET a JSON URL using the native https module (pure JS — avoids undici/fetch's
@@ -986,6 +987,11 @@ async function startServer() {
       createdAt: lead.created_at || lead.timestamp,
     };
   };
+  app.post('/api/leads/next-code', (_req, res) => {
+    try { res.json({ success: true, code: nextQuoteCode(path.join(PORTAL_DATA_DIR, 'quote-seq')) }); }
+    catch (e) { console.error('[quote-seq]', e); res.status(500).json({ success: false }); }
+  });
+
   app.post('/api/leads/notify', express.json(), async (req, res) => {
     try {
       if (!mailer) return res.json({ success: false, configured: false });
