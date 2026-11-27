@@ -29,3 +29,6 @@ fi
 
 cloudlinux-selector restart --json --interpreter nodejs --user "$(whoami)" --app-root "$APP"
 echo
+# The restart can report success and leave old workers serving the old code: kill them.
+# Passenger spawns a fresh one on the next request.
+pkill -u "$(whoami)" -f "lsnode:$DIR/" || true
