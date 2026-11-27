@@ -24,7 +24,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-350 border-t border-slate-800 pt-16 pb-36 md:pb-8" id="colmedikal-footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
 
           {/* Logo & Vision Block */}
           <div className="md:col-span-1 space-y-4">
@@ -100,17 +100,6 @@ export default function Footer() {
                   🔒 Portal Administrativo <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Planes Disponibles</h3>
-            <ul className="space-y-2.5 text-sm text-white">
-              <li><Link to="/cotizador" state={{ planId: 'inicio' }} className="hover:text-teal-400 transition-colors text-left">Plan Inicio 2K</Link></li>
-              <li><Link to="/cotizador" state={{ planId: 'proteccion' }} className="hover:text-teal-400 transition-colors text-left">Plan Protección 3K</Link></li>
-              <li><Link to="/cotizador" state={{ planId: 'plus' }} className="hover:text-teal-400 transition-colors text-left">Plan Plus 5K</Link></li>
-              <li><Link to="/cotizador" className="hover:text-teal-400 transition-colors text-left">Planes Corporativos para Pymes y Grandes Empresas</Link></li>
             </ul>
           </div>
 
