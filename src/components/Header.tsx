@@ -542,10 +542,10 @@ export default function Header() {
                         <span>Recomendación Inteligente</span>
                       </div>
                       <h4 className="text-base font-extrabold text-white tracking-tight leading-snug">
-                        Calcula tu tarifa exacta de Medicina Prepagada
+                        Coticemos tu plan ideal
                       </h4>
                       <p className="text-xs text-slate-300/95 leading-relaxed mt-2">
-                        Simula precios al instante ingresando las edades de tu núcleo familiar. Planes personalizados desde $10 USD al mes, sin cuotas sorpresa.
+                        Déjanos tus datos y un asesor te ayudará a encontrar la cobertura ideal para ti y tu familia.
                       </p>
                     </div>
 
@@ -556,7 +556,7 @@ export default function Header() {
                         className="flex items-center justify-center gap-2 w-full py-2.5 bg-[#4597CA] hover:bg-[#4597CA]/90 active:scale-98 text-white text-xs font-bold rounded-xl shadow-md transition-all"
                       >
                         <Calculator className="w-4 h-4" />
-                        <span>Simular Plan Familiar</span>
+                        <span>Solicitar cotización</span>
                       </Link>
                     </div>
                   </div>

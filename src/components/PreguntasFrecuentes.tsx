@@ -68,15 +68,15 @@ export default function PreguntasFrecuentes({ setCurrentPage }: PreguntasFrecuen
       items: [
         {
           question: '¿Quiénes somos y qué ofrecemos para ti y tu familia?',
-          answer: 'Colmedikal S.A. es una empresa ecuatoriana de medicina prepagada que brinda soluciones integrales de salud. Nuestros planes ofrecen acceso a una amplia red de médicos, especialistas, clínicas y hospitales, con el respaldo de una atención oportuna, cercana y de calidad, orientada a proteger el bienestar y la tranquilidad de nuestros afiliados. Más de 15 años nos respaldan.'
+          answer: 'Colmedikal S.A. es una empresa ecuatoriana de medicina prepagada que brinda soluciones integrales de salud. Ofrecemos acceso a una amplia red de médicos, especialistas, clínicas y hospitales, con el respaldo de una atención oportuna, cercana y de calidad, orientada a proteger el bienestar y la tranquilidad de nuestros afiliados. Más de 15 años nos respaldan.'
         },
         {
           question: '¿Cómo puedo contratar un plan de medicina prepagada con Colmedikal?',
-          answer: 'Da el primer paso para cuidar tu salud y la de tu familia siguiendo estos sencillos pasos:\n• Ingresa al [cotizador en nuestra página web](/cotizador) y completa tus datos personales (nombre, correo y teléfono).\n• Selecciona el tipo de plan: individual, pareja o familiar, e indica las edades de los beneficiarios.\n• Revisa tu cotización personalizada y elige el plan que mejor se adapte a tus necesidades: Plan Inicio 2K, Plan Protección 3K o Plan Plus 5K.\n• Contáctanos a través de nuestro equipo de asesores o completa el [formulario de contacto](/contacto). Estaremos encantados de ayudarte a elegir el plan ideal para ti.'
+          answer: 'Da el primer paso para cuidar tu salud y la de tu familia siguiendo estos sencillos pasos:\n• Ingresa al [cotizador en nuestra página web](/cotizador) y completa tus datos personales (nombre, correo y teléfono).\n• Envía tu solicitud.\n• Un asesor te contactará para cotizar contigo tu plan ideal. También puedes usar el [formulario de contacto](/contacto).'
         },
         {
           question: '¿Es posible incluir a mi familia en un solo plan de medicina prepagada?',
-          answer: 'Sí. En Colmedikal S.A. creemos que la tranquilidad se vive en familia. Por eso ofrecemos planes familiares que permiten proteger a tus seres queridos con una sola afiliación, brindándoles acceso a atención médica de calidad, beneficios integrales y el respaldo de una amplia red de prestadores de salud.'
+          answer: 'Sí. En Colmedikal S.A. creemos que la tranquilidad se vive en familia. Por eso te ayudamos a proteger a tus seres queridos con una sola afiliación, brindándoles acceso a atención médica de calidad, beneficios integrales y el respaldo de una amplia red de prestadores de salud.'
         },
         {
           question: '¿Qué debo hacer para reservar una cita médica?',
@@ -121,8 +121,8 @@ export default function PreguntasFrecuentes({ setCurrentPage }: PreguntasFrecuen
           answer: '• Preexistencias Declaradas: Cualquier patología detallada de forma exhaustiva tendrá cobertura obligatoria a partir del mes 25 de vigencia consecutiva del plan, hasta el límite anual contratado o 20 salarios básicos, de conformidad con la Ley ecuatoriana vigente.\n• Preexistencias No Declaradas: Cualquier condición omitida o falseada al momento de suscripción se considera no declarada y queda permanentemente excluida de todo financiamiento, reembolso o servicio.'
         },
         {
-          question: '¿Tiene Colmedikal planes para todas las edades?',
-          answer: 'Sí. Colmedikal ofrece cobertura médica sin restricciones de edad. Contamos con planes adaptados a cada etapa de vida, desde niños hasta adultos mayores, garantizando continuidad de cobertura y sin discriminación por edad. Un asesor puede orientarle sobre el plan más conveniente para su perfil.'
+          question: '¿Colmedikal atiende todas las edades?',
+          answer: 'Sí. Colmedikal ofrece cobertura médica sin restricciones de edad. Contamos con soluciones adaptadas a cada etapa de vida, desde niños hasta adultos mayores, garantizando continuidad de cobertura y sin discriminación por edad. Un asesor puede orientarle sobre el plan más conveniente para su perfil.'
         }
       ]
     }

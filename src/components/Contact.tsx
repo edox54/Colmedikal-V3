@@ -169,7 +169,7 @@ export default function Contact({ setCurrentPage }: ContactProps) {
             <div>
               <h4 className="text-xs font-bold text-indigo-950">¿Necesitas un precio formal?</h4>
               <p className="text-[11px] text-indigo-700 leading-normal mt-0.5">
-                Utiliza nuestro <button onClick={() => setCurrentPage('cotizador')} className="underline font-bold text-indigo-900 cursor-pointer">cotizador de planes en tiempo real</button> para obtener una simulación de tarifas de inmediato.
+                Utiliza nuestro <button onClick={() => setCurrentPage('cotizador')} className="underline font-bold text-indigo-900 cursor-pointer">cotizador en línea</button> para obtener una simulación de tarifas de inmediato.
               </p>
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function Contact({ setCurrentPage }: ContactProps) {
                   className="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none"
                   id="contact-topic"
                 >
-                  <option value="Información de Planes">Quiero información para afiliarme a planes de salud</option>
+                  <option value="Información de Planes">Quiero cotizar mi plan ideal</option>
                   <option value="Servicio al Afiliado Reclamos">Servicio al afiliado / Autorizaciones pendientes</option>
                   <option value="Proveedor de Salud Medico">Deseo ser proveedor de salud en red</option>
                 </select>

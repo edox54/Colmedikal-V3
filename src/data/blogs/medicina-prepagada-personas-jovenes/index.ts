@@ -19,12 +19,12 @@ export const post: BlogPost = {
 
     '### Razón 1: Las primas son más bajas cuando eres joven',
     'Este es el argumento financiero más poderoso. En medicina prepagada, el costo mensual se calcula según la **edad al momento de afiliación**. Una persona de 25 años pagará significativamente menos que una de 45 años por exactamente el mismo plan y la misma cobertura.',
-    'En Colmedikal, el Plan Esencial para una persona de 25 años puede estar en torno a los $10 USD/mes, mientras que para alguien de 45 años el mismo plan puede costar más del doble. **Afiliarte joven y sano es la decisión financieramente más inteligente que puedes tomar respecto a tu salud.**',
+    'En medicina prepagada, la cuota suele ser menor mientras más joven te afilias. **Afiliarte joven y sano es una de las decisiones financieras más inteligentes sobre tu salud.**',
     'Además, en muchas empresas de medicina prepagada la tarifa queda bloqueada o sube mínimamente con los años: te unes barato y mantienes ese beneficio de costo por mucho tiempo.',
 
     '### Razón 2: Los accidentes no distinguen edades',
     'La salud no es solo enfermedades crónicas. Los accidentes de tránsito, las lesiones deportivas, las fracturas, las emergencias por intoxicaciones o apendicitis aguda pueden ocurrirle a cualquier persona en cualquier momento, y tienen costos hospitalarios que pueden superar fácilmente los $5.000 USD en una clínica privada.',
-    'Una hospitalización de tres días con cirugía en una clínica privada de Quito o Guayaquil puede costarte entre $4.000 y $15.000 USD, dependiendo del procedimiento. Sin un plan de medicina prepagada, ese costo sale de tu bolsillo o del de tu familia. Con Colmedikal, el deducible máximo que pagarías de hospitalización es de $40 USD al año.',
+    'Una hospitalización de tres días con cirugía en una clínica privada de Quito o Guayaquil puede costarte entre $4.000 y $15.000 USD, dependiendo del procedimiento. Sin medicina prepagada, ese costo sale de tu bolsillo o del de tu familia.',
 
     '### Razón 3: Las preexistencias son tu mayor riesgo futuro',
     'Cuando te afilias a medicina prepagada, debes declarar tu historial médico. **Las enfermedades que ya tienes al momento de afiliarte** quedan sujetas a períodos de exclusión: se cubren recién a partir del mes 25. Las preexistencias no declaradas quedan excluidas permanentemente.',
@@ -36,17 +36,14 @@ export const post: BlogPost = {
     '* Chequeo general con médico de medicina interna',
     '* Exámenes de laboratorio básicos (biometría, glucosa, perfil lipídico, función renal)',
     '* Consultas de especialidad según historia familiar (cardiología si hay antecedentes, ginecología para mujeres, etc.)',
-    'Estos controles en clínica privada sin plan pueden costar entre $200 y $400 USD al año solo en consultas y laboratorios. Con un plan de Colmedikal activo, están cubiertos dentro de tu cobertura regular. Aprende cuáles son los [5 exámenes preventivos anuales indispensables](/blog/examenes-preventivos-anuales) para tu edad.',
+    'Estos controles en clínica privada sin plan pueden costar entre $200 y $400 USD al año solo en consultas y laboratorios. Con medicina prepagada pueden estar incluidos en tu cobertura. Aprende cuáles son los [5 exámenes preventivos anuales indispensables](/blog/examenes-preventivos-anuales) para tu edad.',
 
     '### Razón 5: La tranquilidad tiene valor',
     'Más allá de los números, hay un factor que frecuentemente se subestima: la **tranquilidad de saber que estás cubierto**. Si tienes un accidente a medianoche, saber que puedes ir a una clínica privada de primer nivel sin preocuparte por el costo es un valor enorme. Si tienes síntomas que te preocupan, puedes consultar con un especialista esta semana —no en tres meses cuando consigas turno en el sistema público.',
     'Para personas jóvenes con vida activa, deportes, viajes internos frecuentes o responsabilidades laborales que no les permiten ausentarse por problemas de salud mal atendidos, la medicina prepagada es una herramienta de productividad tanto como de bienestar.',
 
     '### ¿Cuánto me cuesta siendo joven?',
-    'Para darte una referencia aproximada, los valores de Colmedikal para personas jóvenes son muy accesibles:',
-    '* Entre 18 y 30 años: el Plan Esencial puede estar desde $10 USD/mes',
-    '* Entre 31 y 40 años: los planes suben moderadamente, pero siguen siendo accesibles',
-    '* La cuota exacta depende del plan elegido y tu edad actual — calcula la tuya con nuestro [cotizador en línea](/cotizador)',
+    'Depende de tu edad y de las coberturas que necesites. Coticemos tu plan ideal con nuestro [cotizador en línea](/cotizador).',
 
     '### Conclusión: el mejor momento es ahora',
     'Si estás sano y eres joven, tienes el privilegio de poder acceder a la medicina prepagada al menor costo posible, sin exclusiones por preexistencias y con la posibilidad de construir desde hoy un historial de cobertura que te protegerá durante décadas.',

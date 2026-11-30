@@ -1,6 +1,6 @@
 # Colmedikal - Medicina Prepagada en Ecuador
 
-> Colmedikal es una empresa de medicina prepagada en Ecuador que ofrece planes de salud individual y familiar con acceso directo a especialistas, clínicas privadas y hospitales en todo el país. Opera desde Quito con cobertura nacional en Guayaquil, Cuenca, Ambato, Manta y más de 15 ciudades.
+> Colmedikal es una empresa de medicina prepagada en Ecuador que ofrece atención de salud individual y familiar con acceso directo a especialistas, clínicas privadas y hospitales en todo el país. Opera desde Quito con cobertura nacional en Guayaquil, Cuenca, Ambato, Manta y más de 15 ciudades.
 
 ## Qué es Colmedikal
 
@@ -21,41 +21,13 @@ A diferencia del seguro social obligatorio, Colmedikal ofrece atención inmediat
 - [Mapa de red médica - Mapa interactivo de Ecuador con médicos y clínicas](https://colmedikal.com/mapa-red-medica)
 - [Trámites en línea - Reembolsos, autorizaciones y gestión de afiliados](https://colmedikal.com/tramites)
 
-## Planes de salud disponibles
+## Cotización
 
-### Plan 1 - Esencial
-- Precio base: $10 USD/mes por persona
-- Límite anual de cobertura: $2.000 USD
-- Deducible de hospitalización: $40 USD/anual
-- Bono de maternidad: $250 USD
-- Muerte por accidente: $1.500 USD
-- Sepelio por accidente: $500 USD
-- Ambulancia terrestre: $200 USD
-- Laboratorio e imágenes: $100 USD/año
-
-### Plan 2 - Recomendado
-- Precio base: $14 USD/mes por persona
-- Límite anual de cobertura: $3.000 USD
-- Deducible de hospitalización: $40 USD/anual
-- Bono de maternidad: $500 USD
-- Muerte por accidente: $2.500 USD
-- Sepelio por accidente: $500 USD
-- Ambulancia terrestre: $200 USD
-- Laboratorio e imágenes: $100 USD/año
-
-### Plan 3 Platinum
-- Precio base: $24 USD/mes por persona
-- Límite anual de cobertura: $5.000 USD
-- Deducible de hospitalización: $40 USD/anual
-- Bono de maternidad: $700 USD
-- Muerte por accidente: $3.500 USD
-- Sepelio por accidente: $800 USD
-- Ambulancia terrestre: $200 USD
-- Laboratorio e imágenes: $100 USD/año
+Colmedikal no publica planes ni precios. Cada persona cotiza su plan ideal: deja sus datos en https://colmedikal.com/cotizador y un asesor la contacta.
 
 ## Especialidades médicas cubiertas
 
-Las siguientes especialidades están incluidas en los planes (la cobertura varía según el plan):
+Especialidades disponibles en la red (la cobertura se define con cada afiliado):
 
 Medicina Interna, Pediatría, Cardiología, Ginecología y Obstetricia, Traumatología, Dermatología, Oftalmología, Otorrinolaringología, Urología, Gastroenterología, Neumología, Neurología, Endocrinología, Reumatología, Cirugía General, Cirugía Plástica, Oncología, Nefrología, Hematología, Psiquiatría, Nutrición, Fisioterapia, Odontología, Laboratorio Clínico, Imagenología.
 
@@ -96,5 +68,5 @@ Las enfermedades preexistentes declaradas al momento de la afiliación tienen co
 - Se permite el rastreo de todas las páginas públicas listadas en este documento.
 - No se permite el rastreo de /admin, /seo-panel, /power-seo ni /cotizador (herramientas internas o interactivas).
 - El contenido del blog puede ser citado con atribución a Colmedikal (colmedikal.com).
-- Para información actualizada sobre planes y precios, consultar colmedikal.com/servicios o contactar directamente al equipo comercial.
+- Para información sobre coberturas y valores, contactar directamente al equipo comercial.
 - Nombre legal completo: Colmedikal Compañía de Medicina Prepagada S.A. — empresa ecuatoriana, distinta de Colmédica Colombia.

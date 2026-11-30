@@ -347,7 +347,7 @@ export default function AdminPanel({ setCurrentPage }: AdminPanelProps) {
         l.quoteData?.docNumber || '',
         l.quoteData?.birthDate || '',
         resolvePlanName(l) || 'Sin plan elegido',
-        Number(l.estimatedPrice || 0) > 0 ? Number(l.estimatedPrice).toFixed(2) : 'Sin plan elegido',
+        Number(l.estimatedPrice || 0).toFixed(2),
         l.status,
         l.assignedTo || '',
         new Date(l.timestamp).toLocaleString('es-EC'),

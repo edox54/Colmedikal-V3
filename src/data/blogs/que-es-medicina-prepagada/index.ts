@@ -20,20 +20,20 @@ export const post: BlogPost = {
 
     '### ¿Cómo funciona exactamente?',
     'El funcionamiento de la medicina prepagada se basa en tres elementos clave:',
-    '1. **Cuota mensual fija:** El afiliado paga un monto mensual acordado según el plan elegido, la edad y el número de beneficiarios. En Colmedikal, los planes van desde $10 USD/mes por persona hasta planes premium con coberturas más amplias.',
+    '1. **Cuota mensual fija:** El afiliado paga un monto mensual acordado según su cotización, la edad y el número de beneficiarios.',
     '2. **Red de prestadores:** La empresa de medicina prepagada tiene convenios con clínicas, hospitales, especialistas y laboratorios de su red. Cuando el afiliado necesita atención, acude directamente a uno de estos prestadores sin necesidad de hacer pagos de bolsillo significativos.',
-    '3. **Autorización directa:** En la mayoría de los casos, la atención es autorizada en tiempo real por la empresa al prestador. El afiliado solo presenta su carné de afiliación y, en algunos planes, cubre un deducible mínimo anual (en Colmedikal: $40 USD/año de hospitalización).',
+    '3. **Autorización directa:** En la mayoría de los casos, la atención es autorizada en tiempo real por la empresa al prestador. El afiliado solo presenta su carné de afiliación y, según su contrato, cubre un deducible.',
     'El resultado: atención médica inmediata, sin esperas burocráticas y sin desembolsos imprevistos de dinero en momentos de crisis de salud.',
 
     '### ¿Qué cubre la medicina prepagada?',
-    'La cobertura varía según el plan contratado, pero en términos generales los planes de Colmedikal incluyen:',
+    'La cobertura varía según cada contrato, pero en términos generales puede incluir:',
     '* **Consultas con especialistas** sin necesidad de referencia de médico general (acceso directo a cardiología, ginecología, neurología, dermatología y más de 25 especialidades)',
     '* **Hospitalización** en clínicas privadas de primer nivel, incluyendo habitación, alimentación, medicación hospitalaria y honorarios médicos',
     '* **Cirugía programada y de emergencia** cubierta hasta el límite anual del plan',
     '* **Maternidad:** controles prenatales, parto (natural o cesárea) y atención del recién nacido',
     '* **Emergencias 24/7**, incluyendo ambulancia terrestre',
     '* **Laboratorio clínico e imagenología** (ecografías, radiografías, tomografías según el plan)',
-    '* **Odontología básica** en los planes que incluyen esta prestación',
+    '* **Odontología básica**, según el contrato',
     'Puedes revisar el detalle completo de coberturas según cada plan en nuestra página de [servicios médicos](/servicios).',
 
     '### ¿Qué NO cubre la medicina prepagada?',
@@ -44,11 +44,7 @@ export const post: BlogPost = {
     '* **Preexistencias declaradas en período de exclusión:** Las enfermedades preexistentes declaradas entran a cobertura recién a partir del mes 25 de afiliación.',
 
     '### ¿Cuánto cuesta la medicina prepagada en Ecuador?',
-    'El costo mensual depende de varios factores: la edad del afiliado, el plan elegido y el número de beneficiarios. En Colmedikal, los valores de referencia son:',
-    '* **Plan Esencial:** desde $10 USD/mes por persona',
-    '* **Plan Recomendado:** desde $14 USD/mes por persona',
-    '* **Plan Platinum:** desde $24 USD/mes por persona',
-    'Estos valores corresponden a personas adultas jóvenes; el precio aumenta progresivamente con la edad. Para conocer el valor exacto según tu perfil familiar, utiliza nuestro [cotizador en línea](/cotizador) que calcula la tarifa en segundos.',
+    'El costo depende de varios factores: la edad del afiliado, las coberturas que necesita y el número de beneficiarios. Coticemos tu plan ideal: deja tus datos en nuestro [cotizador en línea](/cotizador) y un asesor te contactará.',
 
     '### ¿Por qué elegir medicina prepagada en Ecuador?',
     'El sistema público de salud (IESS, hospitales del MSP) tiene cobertura universal pero enfrenta desafíos estructurales: agendamiento de especialistas que puede tomar semanas o meses, desabastecimiento de medicamentos e infraestructura con saturación crónica. La medicina prepagada privada es la respuesta a esa brecha:',

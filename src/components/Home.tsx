@@ -15,8 +15,6 @@ import {
   FileText,
   Mail
 } from 'lucide-react';
-import { Plan } from '../types';
-import { MEDICAL_PLANS } from '../data';
 import Logo from './Logo';
 import SocialFeed from './SocialFeed';
 const MapaRedMedica = React.lazy(() => import('./MapaRedMedica'));
@@ -35,8 +33,8 @@ export default function Home() {
       id: 'cotizador',
       badge: 'BIENVENIDOS A COLMEDIKAL',
       title: 'CUIDAMOS DE TI Y TU FAMILIA, CUANDO MÁS LO NECESITAS',
-      subtitle: 'COTIZA TU PLAN DE MEDICINA PREPAGADA IDEAL, EN POCOS MINUTOS.',
-      extraText: 'Calcula tu propuesta médica prepagada 100% personalizada en 2 minutos.',
+      subtitle: 'COTICEMOS TU PLAN IDEAL DE MEDICINA PREPAGADA.',
+      extraText: 'Solicita tu propuesta médica prepagada personalizada en 2 minutos.',
       buttonText: 'COTIZA AHORA',
       image: heroBannerImg,
       targetPath: '/cotizador',
@@ -72,10 +70,6 @@ export default function Home() {
     }, 6500);
     return () => clearInterval(timer);
   }, []);
-
-  const handlePlanSelect = (planId: string) => {
-    navigate('/cotizador', { state: { planId } });
-  };
 
   const stats = [
     { value: '+20 Años', label: 'Líderes en Medicina Prepagada' },
@@ -293,128 +287,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. PLANS HIGHLIGHT SECTION */}
-      <section className="bg-slate-50 py-20 border-y border-slate-200/60" id="planes-destacados">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <span className="text-xs font-bold text-indigo-600 tracking-wider uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">Portafolio de Coberturas</span>
-            <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-900 tracking-tight">
-              Planes a tu medida, diseñados para cada etapa de tu vida
-            </h2>
-            <p className="text-slate-600">
-              Elige el plan que mejor se adapta a ti y cotiza en minutos. Sin trámites, sin letra pequeña.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            {MEDICAL_PLANS.map((plan) => {
-              const isRecommended = plan.id === 'proteccion';
-
-              // Brand palette per plan
-              const styles: Record<string, { bar: string; iconBg: string; iconColor: string; titleColor: string; pill: string; btnDefault: string }> = {
-                inicio: {
-                  bar: 'bg-[#4597CA]',
-                  iconBg: 'bg-[#EBF5FD]',
-                  iconColor: 'text-[#4597CA]',
-                  titleColor: 'text-[#1a5f9a]',
-                  pill: 'bg-[#EBF5FD] text-[#1a5f9a] border-[#4597CA]/40',
-                  btnDefault: 'bg-[#EBF5FD] text-[#1a5f9a] border border-[#4597CA]/40 hover:bg-[#4597CA] hover:text-white',
-                },
-                proteccion: {
-                  bar: 'bg-[#0C4169]',
-                  iconBg: 'bg-[#0C4169]/10',
-                  iconColor: 'text-[#0C4169]',
-                  titleColor: 'text-[#0C4169]',
-                  pill: 'bg-[#0C4169]/10 text-[#0C4169] border-[#0C4169]/30',
-                  btnDefault: 'bg-gradient-to-r from-[#4597CA] to-[#0C4169] text-white shadow-lg hover:shadow-xl',
-                },
-                plus: {
-                  bar: 'bg-amber-500',
-                  iconBg: 'bg-amber-50',
-                  iconColor: 'text-amber-600',
-                  titleColor: 'text-amber-800',
-                  pill: 'bg-amber-50 text-amber-700 border-amber-200',
-                  btnDefault: 'bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-500 hover:text-white',
-                },
-              };
-              const s = styles[plan.id] ?? styles.inicio;
-
-              return (
-                <div
-                  key={plan.id}
-                  className={`bg-white rounded-3xl border transition-all duration-300 relative flex flex-col overflow-hidden ${
-                    isRecommended
-                      ? 'border-[#0C4169] shadow-2xl shadow-[#0C4169]/15 lg:scale-105 z-10'
-                      : plan.id === 'plus'
-                      ? 'border-amber-200 hover:border-amber-300 hover:shadow-lg'
-                      : 'border-slate-200 hover:border-[#4597CA]/40 hover:shadow-lg'
-                  }`}
-                  id={`plan-card-${plan.id}`}
-                >
-                  {/* Color top bar */}
-                  <div className={`h-2 w-full ${s.bar}`} />
-
-                  {isRecommended && (
-                    <span className="absolute top-4 right-4 bg-gradient-to-r from-[#0C4169] to-[#4597CA] text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                      Más elegido
-                    </span>
-                  )}
-                  {plan.id === 'plus' && (
-                    <span className="absolute top-4 right-4 bg-gradient-to-r from-amber-500 to-amber-700 text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                      Premium
-                    </span>
-                  )}
-
-                  <div className="p-8 flex flex-col flex-grow space-y-6">
-                    {/* Icon + Name */}
-                    <div className="space-y-3">
-                      <div className={`w-12 h-12 rounded-2xl ${s.iconBg} flex items-center justify-center`}>
-                        {plan.id === 'inicio'     && <ShieldCheck className={`w-6 h-6 ${s.iconColor}`} />}
-                        {plan.id === 'proteccion' && <Heart        className={`w-6 h-6 ${s.iconColor}`} />}
-                        {plan.id === 'plus'       && <Award        className={`w-6 h-6 ${s.iconColor}`} />}
-                      </div>
-                      <h3 className={`text-xl font-black tracking-tight ${s.titleColor}`}>
-                        {plan.name}
-                      </h3>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-sm text-slate-600 leading-relaxed flex-grow">
-                      {plan.tagline}
-                    </p>
-
-                    {/* Highlight pills */}
-                    {plan.highlights && (
-                      <div className="flex flex-wrap gap-2">
-                        {plan.highlights.map((h) => (
-                          <span key={h} className={`text-[10px] font-bold px-2.5 py-1 rounded-full border ${s.pill}`}>
-                            {h}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* CTA */}
-                  <div className="px-8 pb-8">
-                    <button
-                      onClick={() => handlePlanSelect(plan.id)}
-                      className={`w-full py-3.5 rounded-xl font-bold text-sm transition-all text-center flex items-center justify-center gap-2 group cursor-pointer ${s.btnDefault}`}
-                      id={`btn-quote-${plan.id}`}
-                    >
-                      <span>Cotizar este plan</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </button>
-                    <span className="block text-[10px] text-center text-slate-400 mt-2">
-                      Sin compromisos · Cotización en minutos
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
+      {/* 4. COTIZACIÓN */}
+      <section className="bg-slate-50 py-20 border-y border-slate-200/60" id="plan-ideal">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-900 tracking-tight">
+            Coticemos tu plan ideal
+          </h2>
+          <p className="text-slate-600">
+            Déjanos tus datos y un asesor te contactará para encontrar la cobertura que tú y tu familia necesitan.
+          </p>
+          <button
+            onClick={() => navigate('/cotizador')}
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#4597CA] to-[#0C4169] text-white font-bold shadow-md hover:shadow-xl transition cursor-pointer"
+            id="btn-quote-ideal"
+          >
+            Coticemos tu plan ideal <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </section>
 
@@ -493,7 +381,7 @@ export default function Home() {
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:translate-y-[-4px] transition-transform flex flex-col justify-between space-y-4">
               <p className="text-xs italic text-slate-600 leading-relaxed">
-                "Con tres hijos pequeños, las visitas al pediatra son constantes. Nuestro plan familiar nos ahorra cientos de dólares en copagos y la cobertura hospitalaria nos dio paz total en una hospitalización menor de nuestro hijo mayor."
+                "Con tres hijos pequeños, las visitas al pediatra son constantes. La cobertura nos ahorra cientos de dólares en copagos y la cobertura hospitalaria nos dio paz total en una hospitalización menor de nuestro hijo mayor."
               </p>
               <div className="flex items-center gap-3">
                 <img
@@ -505,7 +393,7 @@ export default function Home() {
                 />
                 <div>
                   <span className="block text-xs font-bold text-slate-900">Carlos & Elena Ramos</span>
-                  <span className="block text-[10px] text-slate-500">Plan Familiar Integral</span>
+                  <span className="block text-[10px] text-slate-500">Familia afiliada</span>
                 </div>
               </div>
             </div>
@@ -528,7 +416,7 @@ export default function Home() {
               ¿Listo para dar el paso hacia un cuidado médico premium?
             </h2>
             <p className="text-slate-300 text-base max-w-md mx-auto">
-              Usa nuestro cotizador personalizado instantáneo para calcular los precios de tu plan ideal en menos de 2 minutos.
+              Coticemos tu plan ideal: completa tus datos en menos de 2 minutos y un asesor te contactará.
             </p>
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <button

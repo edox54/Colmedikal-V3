@@ -18,9 +18,9 @@ export interface PageSEOMetadata {
 
 export const SEO_MATRIX: Record<string, PageSEOMetadata> = {
   home: {
-    title: 'Colmedikal | Medicina Prepagada y Planes de Salud Premium en Ecuador',
+    title: 'Colmedikal | Medicina Prepagada en Ecuador',
     description: 'Tranquilidad para tu vida, seguridad para tu familia. Colmedikal brinda medicina prepagada líder con acceso inmediato a especialistas de alto nivel y red clínica nacional nivel 4.',
-    keywords: 'medicina prepagada ecuador, colmedikal, planes de salud familiar, seguro de salud premium, clinicas nivel 4 quito, cotizar salud privada',
+    keywords: 'medicina prepagada ecuador, colmedikal, salud familiar, seguro de salud premium, clinicas nivel 4 quito, cotizar salud privada',
     robots: 'index, follow',
     geoRegion: 'EC-P',
     geoPlacename: 'Quito, Ecuador',
@@ -35,7 +35,7 @@ export const SEO_MATRIX: Record<string, PageSEOMetadata> = {
   },
   servicios: {
     title: 'Servicios de Salud de Cobertura Integral y Hospitalización | Colmedikal',
-    description: 'Explora nuestros servicios de cobertura médica de alta complejidad: terapias ilimitadas, urgencias domiciliarias 24/7, consultas especialistas directas y planes de hospitalización.',
+    description: 'Explora nuestros servicios de cobertura médica de alta complejidad: terapias ilimitadas, urgencias domiciliarias 24/7, consultas especialistas directas y hospitalización.',
     keywords: 'servicios medicos premium, urgencias medicas ecuador, terapias fisicas ilimitadas, cobertura de partos, atencion medica domiciliaria',
     robots: 'index, follow',
     geoRegion: 'EC-G',
@@ -67,7 +67,7 @@ export const SEO_MATRIX: Record<string, PageSEOMetadata> = {
   },
   nosotros: {
     title: 'Nosotros | Trayectoria, Ética y Compromiso Humano | Colmedikal',
-    description: 'Conoce los valores corporativos y la misión clínica de Colmedikal. Brindamos tranquilidad a través de planes de salud estructurados bajo excelencia médica y calidez en el trato humano.',
+    description: 'Conoce los valores corporativos y la misión clínica de Colmedikal. Brindamos tranquilidad a través de soluciones de salud estructuradas bajo excelencia médica y calidez en el trato humano.',
     keywords: 'clinica de prepagada, corporativo colmedikal, directiva medica colmedikal, historia de salud privada ecuador, etica medica prepagada',
     robots: 'index, follow',
     geoRegion: 'EC-P',
@@ -126,7 +126,7 @@ export const SEO_MATRIX: Record<string, PageSEOMetadata> = {
     ogType: 'website',
     aioQueryAnswer: {
       targetQuery: '¿Cuánto cuesta cotizar un plan de medicina prepagada de cobertura familiar en Ecuador?',
-      conciseAnswer: 'El costo mensual varía según las edades y número de beneficiarios. Con el Cotizador Inteligente y Transparente de Colmedikal, puedes simular cotizaciones del Plan Inicio 2K (desde $10 USD al mes), el Plan Protección 3K (desde $14 USD al mes) y el Plan Plus 5K (desde $24 USD al mes) con cálculo instantáneo.'
+      conciseAnswer: 'El valor depende de tus necesidades y de las personas que quieras proteger. Coticemos tu plan ideal: deja tus datos en el cotizador y un asesor te contactará.'
     }
   },
   tramites: {
@@ -179,7 +179,7 @@ export const SEO_MATRIX: Record<string, PageSEOMetadata> = {
   },
   blog: {
     title: 'Blog de Salud, Prevención Médica y Bienestar Familiar | Colmedikal',
-    description: 'Consejos de médicos especialistas calificados sobre salud cardiovascular, prevención del cáncer, planes de maternidad y guías de medicina prepagada en Ecuador.',
+    description: 'Consejos de médicos especialistas calificados sobre salud cardiovascular, prevención del cáncer, maternidad y guías de medicina prepagada en Ecuador.',
     keywords: 'blog de medicina ecuador, articulos de cardiologia, consejos de salud familiar, guias de maternidad prepagada, eeat salud articulos',
     robots: 'index, follow',
     geoRegion: 'EC-P',

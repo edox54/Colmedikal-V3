@@ -44,7 +44,6 @@ const counters = [
   { id: 'years',   target: new Date().getFullYear() - 2011, suffix: '+', label: 'Años de servicio',       sub: 'Desde el 5 oct. 2011' },
   { id: 'members', target: 10,  suffix: 'K+', label: 'Afiliados protegidos',    sub: 'En todo el Ecuador' },
   { id: 'doctors', target: 200, suffix: '+',  label: 'Médicos y especialistas', sub: 'Red certificada' },
-  { id: 'plans',   target: 3,   suffix: '',   label: 'Planes disponibles',      sub: 'Inicio · Protección · Plus' },
 ];
 
 function CounterItem({ target, suffix, label, sub }: typeof counters[0]) {
@@ -97,7 +96,7 @@ export default function About({ setCurrentPage }: AboutProps) {
             <span className="text-teal-600">siempre.</span>
           </h1>
           <p className="text-base text-slate-600 leading-relaxed">
-            En Colmedikal S.A. entendemos que la salud de tu familia es lo más valioso. Por eso creamos planes de medicina prepagada pensados para brindarte atención médica de calidad, respaldo permanente y la tranquilidad de saber que nunca estarás solo cuando más lo necesites.
+            En Colmedikal S.A. entendemos que la salud de tu familia es lo más valioso. Por eso creamos soluciones de medicina prepagada pensadas para brindarte atención médica de calidad, respaldo permanente y la tranquilidad de saber que nunca estarás solo cuando más lo necesites.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <motion.button
@@ -105,7 +104,7 @@ export default function About({ setCurrentPage }: AboutProps) {
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#0C4169] hover:bg-[#0a3558] text-white font-semibold rounded-xl text-sm shadow-md transition-all cursor-pointer"
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
             >
-              Ver planes <ArrowRight className="w-4 h-4" />
+              Coticemos tu plan ideal <ArrowRight className="w-4 h-4" />
             </motion.button>
             <motion.button
               onClick={() => navigate('/contacto')}
@@ -153,7 +152,7 @@ export default function About({ setCurrentPage }: AboutProps) {
       >
         <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 divide-x divide-white/10">
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 divide-x divide-white/10">
           {counters.map((c) => <CounterItem key={c.id} {...c} />)}
         </div>
       </motion.section>
@@ -190,7 +189,7 @@ export default function About({ setCurrentPage }: AboutProps) {
             Trabajamos junto a una amplia <Link to="/directorio" className="text-teal-600 font-semibold hover:underline">red de médicos, especialistas, clínicas y hospitales</Link> para ofrecerte soluciones oportunas, con procesos ágiles y un servicio cercano que pone a las personas en el centro de cada decisión.
           </p>
           <p className="text-base text-slate-600 leading-relaxed">
-            Creemos que cuidar tu salud no debe ser un privilegio, sino un derecho al alcance de todos. Por eso desarrollamos planes con excelente cobertura, atención profesional y beneficios que se adaptan a las necesidades de las personas, las familias y las empresas.
+            Creemos que cuidar tu salud no debe ser un privilegio, sino un derecho al alcance de todos. Por eso desarrollamos soluciones con excelente cobertura, atención profesional y beneficios que se adaptan a las necesidades de las personas, las familias y las empresas.
           </p>
           <p className="text-base text-slate-700 font-medium leading-relaxed">
             Más que una empresa de medicina prepagada, somos un aliado comprometido con tu bienestar, acompañándote en cada etapa de tu vida con responsabilidad, calidez y excelencia. Conoce todos nuestros <Link to="/servicios" className="text-teal-600 font-semibold hover:underline">servicios de salud</Link> y nuestras últimas publicaciones en el <Link to="/blog" className="text-teal-600 font-semibold hover:underline">blog de bienestar</Link>.

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { createPortal } from 'react-dom';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { 
   Calculator,
   User,
@@ -26,16 +25,9 @@ import {
   Download,
   AlertCircle
 } from 'lucide-react';
-import { Page } from '../types';
 import Logo from './Logo';
 import { useColmedikal } from '../context/ColmedikalContext';
-import { generateQuotePDF } from '../utils/pdfGenerator';
-import { PLANS } from '../data/plans';
 import { sendLeadToKommoCRM } from '../utils/crm';
-
-interface CotizadorProps {
-  selectedPlanId?: string;
-}
 
 interface Dependant {
   id: string;
@@ -72,23 +64,14 @@ const PROVINCES = [
   'Zamora Chinchipe'
 ];
 
-// Selección/comparativo de planes desactivado: solo se recopilan datos y se confirma por correo. Poner en true para reactivar.
-const PLAN_SELECTION_ENABLED = false;
-
-export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps) {
+export default function Cotizador() {
   const navigate = useNavigate();
-  const location = useLocation();
   const { addLead } = useColmedikal();
-  // Server emails the quote to the customer + alerts the team (see /api/leads/notify in server.ts)
-  // planId = what the visitor chose in THIS submission ('' = no plan yet). On a returning visitor the
-  // stored lead may still hold an older plan, and the email must not show a plan they didn't pick now.
-  const notifyLead = (code: string, planId: string) =>
-    fetch('/api/leads/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ leadCode: code, planId }) }).catch(() => {});
+  // Server emails the confirmation to the customer + alerts the team (see /api/leads/notify in server.ts)
+  const notifyLead = (code: string) =>
+    fetch('/api/leads/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ leadCode: code, planId: '' }) }).catch(() => {});
 
-  // Plan pre-seleccionado desde homepage (via navigate state) o prop
-  const preselectedPlanId: string | undefined = (location.state as any)?.planId ?? propPlanId;
-
-  // Solo plan individual
+  // Solo afiliación individual
   const planType = 'individual';
   const [quoteStep, setQuoteStep] = useState(1); // Steps count varies depending on flow
 
@@ -124,36 +107,6 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
   const [leadCode, setLeadCode] = useState('');
   const [assignedRep, setAssignedRep] = useState('');
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
-
-  // 6. Checkout & Hiring Flow states
-  const [selectedPlanToBuy, setSelectedPlanToBuy] = useState<any | null>(null);
-  const [checkoutStep, setCheckoutStep] = useState<1 | 2 | 3>(1);
-  const [modalPlan, setModalPlan] = useState<any | null>(null);
-
-  // Billing and debit details
-  const [paymentMethod, setPaymentMethod] = useState<'cuenta' | 'tarjeta'>('cuenta');
-  const [bankName, setBankName] = useState('');
-  const [accountType, setAccountType] = useState<'ahorros' | 'corriente'>('ahorros');
-  const [accountNumber, setAccountNumber] = useState('');
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardExpiry, setCardExpiry] = useState('');
-  const [cardCvv, setCardCvv] = useState('');
-  const [paymentFrequency, setPaymentFrequency] = useState<'mensual' | 'anual'>('mensual');
-  const [coverageStartDate, setCoverageStartDate] = useState(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1); // tomorrow
-    return d.toISOString().split('T')[0];
-  });
-
-  // Verification & signature checkboxes
-  const [signatureAccepted, setSignatureAccepted] = useState(false);
-  const [carenciasAccepted, setCarenciasAccepted] = useState(false);
-  const [healthDeclaration, setHealthDeclaration] = useState(false);
-  const [signatureText, setSignatureText] = useState('');
-  const [isContracting, setIsContracting] = useState(false);
-
-  // Static plan catalog (shared with server.ts for the emailed PDF)
-  const plansComparativo = PLANS;
 
   // Form step navigation helpers
   const handleNextStep = () => {
@@ -246,12 +199,8 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
         .catch(() => 'COT-' + Math.floor(Math.random() * 100000 + 900000));
       setAssignedRep(repName);
 
-      // If the user already chose a specific plan (homepage cards, footer links),
-      // the quote must reflect THAT plan from the very first lead — no more
-      // fabricated 'proteccion' default with a blank name, which is what caused
-      // the backend to show "sin plan seleccionado" for people who did pick one.
-      const preselectedPlan = PLAN_SELECTION_ENABLED && preselectedPlanId ? plansComparativo.find(p => p.id === preselectedPlanId) : undefined;
-      const estimatedPrice = calculateDynamicPrice(preselectedPlan ? preselectedPlan.basePrice : (plansComparativo.find(p => p.id === 'proteccion')?.basePrice ?? 14));
+      // No hay planes vigentes: la solicitud se registra con valor $0.
+      const estimatedPrice = 0;
       await addLead({
         fullName: `${firstName} ${lastName}`,
         email: email,
@@ -263,54 +212,30 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
         primaryAge: calculateAge(birthDate) ?? 35,
         childrenCount: dependants.length,
         childrenAges: dependants.map(d => d.ageRange === '0-17' ? 10 : 25),
-        basePlanId: preselectedPlan?.id || '',
+        basePlanId: '',
         leadCode: code,
-        selectedPlanName: preselectedPlan ? `${preselectedPlan.name} — $${preselectedPlan.basePrice}/mes` : '',
+        selectedPlanName: '',
         province,
       }, estimatedPrice);
 
       setLeadCode(code);
-      notifyLead(code, preselectedPlan?.id || '');
-
-      // A plan chosen before arriving here must lead exclusively to that plan's
-      // checkout — never back into the 3-plan comparison, to avoid confusion
-      // with the other plans' details/pricing.
-      if (preselectedPlan) {
-        setSelectedPlanToBuy(preselectedPlan);
-        setCheckoutStep(1);
-      }
+      notifyLead(code);
 
       sendLeadToKommoCRM({
         name: `${firstName} ${lastName}`,
         email: email,
         phone: phone,
-        subject: preselectedPlan ? `Cotización Web: ${preselectedPlan.name}` : `Cotización Web: Plan Individual`,
+        subject: 'Cotización Web: plan ideal',
         amount: estimatedPrice,
         province: province,
-        details: `Propuesta de ${preselectedPlan ? preselectedPlan.name : 'Plan Individual'}. Provincia de cobertura: ${province}. Código de Cotización: ${code}. Dependientes: ${dependants.length || 0}.`,
+        details: `Solicitud de plan ideal. Provincia de cobertura: ${province}. Código de Cotización: ${code}. Dependientes: ${dependants.length || 0}.`,
         leadCode: code,
-        planName: preselectedPlan ? preselectedPlan.name : 'Plan Individual'
+        planName: 'Plan ideal por definir'
       });
 
       setIsSubmitting(false);
       setShowResultScreen(true);
     }, 6600); // 6 phrases * 1100ms
-  };
-
-  const calculateDynamicPrice = (basePrice: number) => {
-    // Add logic to charge for titular and dependants
-    let total = basePrice;
-    
-    // Add charges for dependants
-    dependants.forEach(dep => {
-      if (dep.ageRange === '0-17') total += basePrice * 0.5; // Kids get 50% discount
-      else if (dep.ageRange === '18-35') total += basePrice * 0.9; // 10% youth discount
-      else if (dep.ageRange === '36-49') total += basePrice * 1.0; // standard price
-      else if (dep.ageRange === '50-64') total += basePrice * 1.25; // 25% age loading
-      else total += basePrice * 1.6; // elderly
-    });
-
-    return Math.round(total * 100) / 100;
   };
 
   const getDependantAgeLabel = (range: string) => {
@@ -531,34 +456,12 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
             <div className="md:col-span-8 p-6 sm:p-10 flex flex-col justify-between">
               <div>
                 
-                {/* Plan pre-seleccionado desde homepage */}
-                {PLAN_SELECTION_ENABLED && quoteStep === 1 && preselectedPlanId && (() => {
-                  const preplan = plansComparativo.find(p => p.id === preselectedPlanId);
-                  if (!preplan) return null;
-                  const isGold = preselectedPlanId === 'plus';
-                  return (
-                    <div className={`mb-5 flex items-center gap-3 px-4 py-3 rounded-xl border ${isGold ? 'bg-amber-50 border-amber-200' : 'bg-[#EBF5FD] border-[#4597CA]/40'}`}>
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isGold ? 'bg-amber-500' : 'bg-[#0C4169]'}`}>
-                        <Check className="w-4 h-4 text-white" />
-                      </div>
-                      <div>
-                        <p className={`text-xs font-black uppercase tracking-wider ${isGold ? 'text-amber-800' : 'text-[#0C4169]'}`}>
-                          Plan seleccionado
-                        </p>
-                        <p className={`text-sm font-bold ${isGold ? 'text-amber-700' : 'text-[#1a5f9a]'}`}>
-                          {preplan.name} — desde ${preplan.basePrice}/mes
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })()}
-
                 {/* Plan type indicator */}
                 {quoteStep === 1 && (
                   <div className="mb-6">
                     <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-200 px-4 py-2 rounded-xl">
                       <User className="w-4 h-4 text-teal-600" />
-                      <span className="text-xs font-bold text-teal-800 uppercase tracking-wide">Plan Individual</span>
+                      <span className="text-xs font-bold text-teal-800 uppercase tracking-wide">Coticemos tu plan ideal</span>
                     </div>
                   </div>
                 )}
@@ -854,7 +757,7 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
                     <span>Generando Cotización...</span>
                   ) : (
                     <>
-                      <span>{quoteStep === 3 ? PLAN_SELECTION_ENABLED ? 'Finalizar y Ver Comparativa' : 'Enviar solicitud' : 'Siguiente Paso'}</span>
+                      <span>{quoteStep === 3 ? 'Enviar solicitud' : 'Siguiente Paso'}</span>
                       <ArrowRight className="w-4 h-4 text-[#4597CA]" />
                     </>
                   )}
@@ -864,8 +767,8 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
             </div>
 
           </div>
-        ) : !PLAN_SELECTION_ENABLED ? (
-          /* Selección de planes desactivada: solo se confirma la recepción de la solicitud */
+        ) : (
+          /* Confirmación de recepción de la solicitud */
           <div className="max-w-xl mx-auto bg-white p-8 sm:p-10 rounded-3xl border border-slate-205 shadow-xl text-center space-y-5" id="cotizador-thanks-module">
             <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
               <Check className="w-7 h-7 stroke-[3]" />
@@ -894,635 +797,6 @@ export default function Cotizador({ selectedPlanId: propPlanId }: CotizadorProps
                 Escribir por WhatsApp
               </a>
             </div>
-          </div>
-        ) : (
-          /* RESULT DISPLAY SCREEN GRID MODULE WITH DYNAMIC CRM FEEDBACK LOGS */
-          <div className="space-y-8 animate-in zoom-in-95 duration-400" id="cotizador-results-module">
-
-            {/* Header top banner */}
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-205 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-              <div className="space-y-1 font-sans">
-                <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#0C4169] bg-sky-50 border border-sky-100 px-2.5 py-0.5 rounded-full">
-                  Cotización Generada Exitosamente
-                </span>
-                <h2 className="text-2xl font-extrabold text-[#0C4169] tracking-tight">Comparativo de planes diseñados para ti</h2>
-                <div className="space-y-1.5 mt-1">
-                  <p className="text-xs text-slate-500 font-sans">
-                    Estimación formal registrada en Colmedikal bajo el código de cotización <strong>{leadCode}</strong>
-                  </p>
-                  <p className="inline-flex items-center gap-1.5 text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-150 px-2.5 py-1 rounded-lg font-sans font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>📩 El correo con el resumen y PDF del plan será enviado una vez complete todos los datos y desees contratar alguno de los planes</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <button
-                  onClick={() => {
-                    setShowResultScreen(false);
-                    setQuoteStep(1);
-                    setSelectedPlanToBuy(null);
-                    setCheckoutStep(1);
-                  }}
-                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition duration-200 cursor-pointer"
-                >
-                  Nueva Cotización
-                </button>
-                
-                <button
-                  onClick={() => navigate('/')}
-                  className="px-4 py-2.5 bg-[#0C4169] text-white hover:bg-slate-900 text-xs font-bold rounded-xl transition duration-200 cursor-pointer"
-                >
-                  Finalizar e Ir al Inicio
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-8">
-                {/* Modal de detalles del plan — reachable from both the comparison grid
-                    and the exclusive checkout (when a plan was preselected from homepage).
-                    Portal'd to <body>: as a plain descendant, this "fixed" modal inherited
-                    a broken containing block from an ancestor on tall pages, rendering the
-                    popup thousands of pixels off-screen. */}
-                {modalPlan && createPortal(
-                  <div
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
-                    onClick={() => setModalPlan(null)}
-                  >
-                    <div
-                      className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {/* Modal header */}
-                      <div className="sticky top-0 bg-[#0C4169] text-white px-6 py-4 rounded-t-3xl flex justify-between items-center">
-                        <div>
-                          <p className="text-[10px] font-mono tracking-widest text-sky-300 uppercase">Detalle del Plan</p>
-                          <h3 className="text-lg font-black">{modalPlan.name}</h3>
-                        </div>
-                        <button onClick={() => setModalPlan(null)} className="p-2 hover:bg-white/10 rounded-xl transition cursor-pointer">
-                          <X className="w-5 h-5" />
-                        </button>
-                      </div>
-
-                      <div className="p-6 space-y-6">
-                        {/* Coberturas */}
-                        <div className="space-y-2">
-                          <span className="block text-[9.5px] font-black tracking-widest text-[#0C4169] uppercase font-mono">Coberturas</span>
-                          <div className="space-y-1.5 text-[11px] text-slate-700">
-                            {[
-                              ['Cobertura Anual Máxima', modalPlan.cobertura],
-                              ['Deducible Hospitalización', modalPlan.dedHosp],
-                              ['Bono Maternidad', modalPlan.maternidad],
-                              ['Muerte por Accidente', modalPlan.muerteAccidente],
-                              ['Sepelio por Accidente', modalPlan.sepelio],
-                              ['Ambulancias Terrestres', modalPlan.ambulancia],
-                              ['Lab e Imágenes (ambos)', '$100 USD/Año'],
-                            ].map(([label, val]) => (
-                              <div key={label} className="flex justify-between border-b border-slate-100 py-1.5">
-                                <span className="text-slate-500">{label}</span>
-                                <span className="font-bold text-slate-800">{val}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Especialidades */}
-                        <div className="space-y-2">
-                          <span className="block text-[9.5px] font-black tracking-widest text-[#0C4169] uppercase font-mono">Especialidades Cubiertas</span>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                            {Object.entries(modalPlan.especialidades).sort(([, a], [, b]) => Number(b) - Number(a)).map(([spec, inc]) => (
-                              <div key={spec} className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-[10.5px] ${inc ? 'bg-emerald-50/50 border-emerald-100 text-slate-800' : 'bg-slate-50 border-slate-100 text-slate-400 line-through'}`}>
-                                {inc
-                                  ? <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><Check className="w-2.5 h-2.5 stroke-[3.5]" /></span>
-                                  : <span className="w-3.5 h-3.5 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center shrink-0"><X className="w-2.5 h-2.5 stroke-[3.5]" /></span>
-                                }
-                                <span className="font-bold leading-tight">{spec}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Beneficios destacados */}
-                        <div className="space-y-2">
-                          <span className="block text-[9.5px] font-black tracking-widest text-[#0C4169] uppercase font-mono">Beneficios Destacados</span>
-                          <ul className="space-y-1.5">
-                            {modalPlan.caracteristicas.map((feat: string, idx: number) => (
-                              <li key={idx} className="flex gap-2 items-start text-[11px] text-slate-600">
-                                <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
-                                <span>{feat}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* Contratar CTA only makes sense from the comparison grid — inside
-                            an active checkout this would silently reset checkoutStep to 1 */}
-                        {!selectedPlanToBuy && (
-                          <button
-                            onClick={() => {
-                              setModalPlan(null);
-                              setSelectedPlanToBuy(modalPlan);
-                              setCheckoutStep(1);
-                              const specificPrice = calculateDynamicPrice(modalPlan.basePrice);
-                              addLead({ fullName: `${firstName} ${lastName}`, email, phone, docType, docNumber, birthDate, type: dependants.length > 0 ? 'familiar' : 'individual', primaryAge: calculateAge(birthDate) ?? 35, childrenCount: dependants.length, childrenAges: dependants.map((d: any) => d.ageRange === '0-17' ? 10 : 25), basePlanId: modalPlan.id, leadCode, selectedPlanName: `${modalPlan.name} — $${modalPlan.basePrice}/mes`, province }, specificPrice).then(() => notifyLead(leadCode, modalPlan.id));
-                              sendLeadToKommoCRM({ name: `${firstName} ${lastName}`, email, phone, subject: `Contratación: ${modalPlan.name}`, amount: specificPrice, province, details: `PLAN: ${modalPlan.name} | Base: $${modalPlan.basePrice}/mes | Total: $${specificPrice}/mes | Ref: ${leadCode}`, leadCode, planName: modalPlan.name });
-                            }}
-                            className="w-full py-3 rounded-xl bg-[#0C4169] hover:bg-slate-900 text-xs font-black uppercase tracking-wider text-white cursor-pointer transition"
-                          >
-                            Contratar Este Plan
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>,
-                  document.body
-                )}
-
-                {selectedPlanToBuy ? (
-                  /* ACTIVE CONTRACTING / CHECKOUT WIZARD FLOW */
-                  <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-300">
-                    
-                    {/* Checkout Header */}
-                    <div className="bg-[#0C4169] p-6 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <Lock className="w-4 h-4 text-sky-300" />
-                          <span className="text-[10px] font-mono tracking-widest text-sky-200 uppercase font-bold">
-                            CONTRATACIÓN DIRECTA SEGURA
-                          </span>
-                        </div>
-                        <h3 className="text-xl font-bold font-sans">
-                          Suscripción Inmediata - {selectedPlanToBuy.name}
-                        </h3>
-                        <p className="text-xs text-sky-100">
-                          Afiliado Titular: <strong className="text-white">{firstName} {lastName}</strong> • Referencia: {leadCode}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setModalPlan(selectedPlanToBuy)}
-                          className="p-2 px-4 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer"
-                        >
-                          <FileText className="w-4 h-4" />
-                          <span>Ver Detalle del Plan</span>
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            import('../utils/pdfGenerator').then(({ generateQuotePDF }) => {
-                              generateQuotePDF({
-                                leadCode: leadCode,
-                                fullName: `${firstName} ${lastName}`,
-                                email: email,
-                                phone: phone,
-                                docNumber: docNumber || '1712345678',
-                                docType: docType || 'cedula',
-                                planName: selectedPlanToBuy.name,
-                                basePrice: selectedPlanToBuy.basePrice,
-                                finalPrice: calculateDynamicPrice(selectedPlanToBuy.basePrice),
-                                province: province,
-                                coverageStartDate: coverageStartDate,
-                                dependents: dependants.map(d => ({
-                                  relation: getDependantAgeLabel(d.ageRange),
-                                  age: d.ageRange === '0-17' ? 10 : d.ageRange === '18-35' ? 25 : d.ageRange === '36-49' ? 42 : d.ageRange === '50-64' ? 58 : 70
-                                })),
-                                hospitalNetwork: selectedPlanToBuy.cobertura ? 'Red Cobertura Directa Colmedikal' : 'Red Sede Principal',
-                                maxCoverage: selectedPlanToBuy.cobertura,
-                                dedHosp: selectedPlanToBuy.dedHosp,
-                                features: selectedPlanToBuy.caracteristicas || [],
-                                especialidades: selectedPlanToBuy.especialidades || {}
-                              });
-                            });
-                          }}
-                          className="p-2 px-4 bg-white hover:bg-slate-50 text-[#0C4169] rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow-sm"
-                        >
-                          <Download className="w-4 h-4" />
-                          <span>Descargar PDF</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Step Body */}
-                    <div className="p-6 sm:p-8">
-                      {checkoutStep === 1 && (
-                        <div className="space-y-6 max-w-2xl mx-auto">
-                          <div className="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 space-y-6">
-                            <div className="text-center space-y-2 pb-4 border-b border-slate-200">
-                              <h4 className="text-lg font-black uppercase tracking-wider text-[#0C4169] font-sans">Resumen de Contratación</h4>
-                              <p className="text-xs text-slate-500">Por favor revise los detalles de su plan antes de enviar la solicitud.</p>
-                            </div>
-                            
-                            <div className="space-y-3 text-sm">
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Afiliado Titular:</span>
-                                <span className="font-bold text-slate-900">{firstName} {lastName}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Documento de Identidad:</span>
-                                <span className="font-semibold text-slate-800 uppercase">{docType} - {docNumber}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Correo Electrónico:</span>
-                                <span className="font-semibold text-slate-800">{email}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Teléfono Móvil:</span>
-                                <span className="font-semibold text-slate-800">{phone}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Provincia:</span>
-                                <span className="font-semibold text-slate-800">{province}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Total de Beneficiarios:</span>
-                                <span className="font-semibold text-slate-800">{dependants.length > 0 ? `${dependants.length + 1} Personas` : 'Solo Titular'}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2 mt-4 pt-2 border-t">
-                                <span className="text-slate-550">Plan Elegido:</span>
-                                <span className="font-extrabold text-[#0C4169]">{selectedPlanToBuy.name}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Límite Gastos Hosp.:</span>
-                                <span className="font-semibold text-slate-900">{selectedPlanToBuy.cobertura}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Deducible Hospitalario:</span>
-                                <span className="font-semibold text-slate-800">{selectedPlanToBuy.dedHosp}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-slate-200 pb-2">
-                                <span className="text-slate-550">Bono de Maternidad:</span>
-                                <span className="font-semibold text-slate-800">{selectedPlanToBuy.maternidad}</span>
-                              </div>
-                            </div>
-
-                            {/* Cost Calculations */}
-                            <div className="bg-white p-5 rounded-xl border border-slate-200 pt-4 shadow-inner mt-4">
-                              <span className="text-xs text-slate-400 uppercase font-mono tracking-wider font-bold block text-center">Prima Mensual de Suscripción</span>
-                              <div className="flex items-baseline justify-center gap-1 mt-2">
-                                <span className="text-4xl font-black text-[#0C4169] font-mono">
-                                  ${calculateDynamicPrice(selectedPlanToBuy.basePrice)}
-                                </span>
-                                <span className="text-sm text-slate-500 font-bold">USD</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="pt-2 flex flex-col sm:flex-row justify-between gap-4">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                generateQuotePDF({
-                                  leadCode: leadCode,
-                                  fullName: `${firstName} ${lastName}`,
-                                  email: email,
-                                  phone: phone,
-                                  docNumber: docNumber || '1712345678',
-                                  docType: docType || 'cedula',
-                                  planName: selectedPlanToBuy.name,
-                                  basePrice: selectedPlanToBuy.basePrice,
-                                  finalPrice: calculateDynamicPrice(selectedPlanToBuy.basePrice),
-                                  province: province,
-                                  coverageStartDate: coverageStartDate,
-                                  dependents: dependants.map(d => ({
-                                    relation: getDependantAgeLabel(d.ageRange),
-                                    age: d.ageRange === '0-17' ? 10 : d.ageRange === '18-35' ? 25 : d.ageRange === '36-49' ? 42 : d.ageRange === '50-64' ? 58 : 70
-                                  })),
-                                  hospitalNetwork: selectedPlanToBuy.cobertura ? 'Red Cobertura Directa Colmedikal' : 'Red Sede Principal',
-                                  maxCoverage: selectedPlanToBuy.cobertura,
-                                  dedHosp: selectedPlanToBuy.dedHosp,
-                                  features: selectedPlanToBuy.caracteristicas || [],
-                                  especialidades: selectedPlanToBuy.especialidades || {}
-                                });
-                              }}
-                              className="px-6 py-3 bg-white border border-slate-205 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center justify-center gap-2 transition rounded-xl cursor-pointer w-full sm:w-auto"
-                            >
-                              <Download className="w-4 h-4 text-[#4597CA]" />
-                              <span>Descargar Resumen (PDF)</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => setCheckoutStep(2)}
-                              className="px-6 py-3 bg-[#0C4169] text-white hover:bg-slate-900 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-md"
-                            >
-                              <span>Enviar Solicitud de Contratación</span>
-                              <ArrowRight className="w-4 h-4 text-[#4597CA]" />
-                            </button>
-                          </div>
-                        </div>
-                      )}
-
-                      {checkoutStep === 2 && (
-                        <div className="space-y-6 max-w-2xl mx-auto text-center py-12 animate-in zoom-in-95 duration-500">
-                          <div className="w-20 h-20 mx-auto bg-emerald-50 rounded-full flex items-center justify-center mb-6">
-                            <Check className="w-10 h-10 text-emerald-500" />
-                          </div>
-                          <h3 className="text-2xl font-black text-[#0C4169] tracking-tight">¡Solicitud Registrada con Éxito!</h3>
-                          <div className="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto space-y-4">
-                            <p>
-                              Su solicitud de suscripción para el plan <strong className="text-[#0C4169]">{selectedPlanToBuy.name}</strong> ha sido enviada exitosamente.
-                            </p>
-                            <div className="bg-sky-50 p-4 rounded-xl border border-sky-100 text-sky-800">
-                              <p>Hemos enviado un resumen detallado con los beneficios de su plan al correo electrónico: <strong>{email}</strong></p>
-                            </div>
-                            <p className="text-xs text-slate-400">
-                              Un asesor especializado de Colmedikal se comunicará con usted en breve para finalizar su proceso de afiliación.
-                            </p>
-                          </div>
-                          <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
-                            <button
-                               onClick={() => {
-                                 window.scrollTo(0,0);
-                                 navigate('/blog');
-                               }}
-                               className="px-6 py-3 bg-white border border-slate-205 hover:bg-slate-50 text-sm font-bold text-slate-700 flex items-center justify-center gap-2 transition rounded-xl cursor-pointer w-full sm:w-auto"
-                            >
-                               Ir al Blog
-                            </button>
-                            <button
-                               onClick={() => {
-                                 window.scrollTo(0,0);
-                                 navigate('/servicios');
-                               }}
-                               className="px-6 py-3 bg-white border border-slate-205 hover:bg-slate-50 text-sm font-bold text-slate-700 flex items-center justify-center gap-2 transition rounded-xl cursor-pointer w-full sm:w-auto"
-                            >
-                               Ver Servicios
-                            </button>
-                            <button
-                              onClick={() => window.location.reload()}
-                              className="px-6 py-3 bg-[#0C4169] text-white hover:bg-slate-900 rounded-xl text-sm font-bold transition shadow-md cursor-pointer w-full sm:w-auto"
-                            >
-                              Finalizar y Volver al Inicio
-                            </button>
-                          </div>
-                        </div>
-                      )}
-
-
-                      {checkoutStep === 3 && (
-                        <div className="space-y-8 max-w-3xl mx-auto animate-in zoom-in-95 duration-500">
-                          
-                          {/* Printable Premium Digital Certificate Block */}
-                          <div className="bg-[#0C4169] text-white p-6 sm:p-8 rounded-3xl space-y-6 shadow-xl border-4 border-slate-100 relative overflow-hidden">
-                            <div className="absolute -right-12 -bottom-12 pointer-events-none opacity-10">
-                              <svg className="w-64 h-64 text-white" fill="currentColor" viewBox="0 0 100 100">
-                                <path d="M 38 10 H 62 V 38 H 90 V 62 H 62 V 90 H 38 V 62 H 10 V 38 H 38 Z" />
-                              </svg>
-                            </div>
-
-                            {/* Top Certificate Header */}
-                            <div className="flex justify-between items-start border-b border-white/25 pb-4 relative z-10">
-                              <div className="space-y-1">
-                                <span className="text-[10px] uppercase font-mono tracking-widest text-[#4597CA] bg-slate-900 border border-white/10 px-2.5 py-0.5 rounded font-black">
-                                  CERTIFICADO DIGITAL DE AFILIACIÓN DE RED
-                                </span>
-                                <h4 className="text-xl font-black font-sans tracking-tight">Colmedikal, Medicina Prepagada S.A.</h4>
-                              </div>
-                              <Logo className="h-8 w-auto text-white" isDarkBg={true} />
-                            </div>
-
-                            {/* Core Certificate Fields */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10 text-xs font-sans leading-relaxed text-sky-100">
-                              <div className="space-y-2">
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Asegurado Titular:</strong> {firstName} {lastName}</p>
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Tipo de Documento:</strong> {docType.toUpperCase()}: {docNumber}</p>
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Programa Activo:</strong> {selectedPlanToBuy.name} de Red Directa</p>
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Residencia / Provincia:</strong> {province}</p>
-                              </div>
-
-                              <div className="space-y-2 bg-slate-950/40 p-4 rounded-xl border border-white/10 font-sans text-sky-100">
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Suscripción CUC:</strong> <span className="font-mono text-yellow-350">{leadCode}-AF-SECURE</span></p>
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Inicio de Cobertura de Plan:</strong> {new Date(coverageStartDate).toLocaleDateString('es-EC', {day: '2-digit', month: 'long', year: 'numeric'})}</p>
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Límite Global de Gastos Hospitalarios:</strong> {selectedPlanToBuy.cobertura}</p>
-                                <p><strong className="text-white uppercase tracking-wider block text-[10px] text-sky-300">Frecuencia Débito:</strong> {paymentFrequency === 'mensual' ? 'Mensual Recurrente' : 'Anual pagado completo'}</p>
-                              </div>
-                            </div>
-
-                            {/* Footer Sign labels */}
-                            <div className="border-t border-white/15 pt-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[10px] relative z-10 font-mono text-slate-350">
-                              <div className="space-y-1">
-                                <p className="text-slate-400 font-sans">Suscripción Electrónica Firmada por:</p>
-                                <p className="text-white font-serif text-lg italic tracking-wide">{signatureText}</p>
-                                <p className="text-[8.5px] text-slate-500">Autorización legalizada bajo Ley de Comercio Electrónico de Ecuador</p>
-                              </div>
-                            </div>
-
-                          </div>
-
-                          {/* Unique PDF Quote download and email panel */}
-                          <div className="bg-emerald-50 border border-emerald-150 p-6 rounded-2xl space-y-4 font-sans text-xs">
-                            <div className="flex items-start gap-3">
-                              <span className="p-2 bg-emerald-500 text-white rounded-xl shadow-md shrink-0">
-                                <FileCheck className="w-5 h-5 text-teal-105" />
-                              </span>
-                              <div className="space-y-1.5 flex-grow text-slate-800">
-                                <h4 className="font-extrabold text-emerald-950 text-sm">¡Propuesta Emitida y Comprobante Digital Listo!</h4>
-                                <p className="text-emerald-800 leading-normal font-medium">
-                                  Su cotización formal ha sido compilada con un <strong className="text-emerald-900 font-bold">formato único oficial de Colmedikal</strong>. Se ha enviado un correo electrónico de bienvenida de parte de <strong className="text-slate-900">Colmedikal</strong> con los detalles completos y la propuesta de Medicina Prepagada en formato PDF adjunto a su casilla: <strong className="text-slate-900 font-black">{email}</strong>.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="flex flex-wrap gap-3 pt-1">
-                              <button
-                                onClick={() => {
-                                  generateQuotePDF({
-                                    leadCode: leadCode,
-                                    fullName: `${firstName} ${lastName}`,
-                                    email: email,
-                                    phone: phone,
-                                    docNumber: docNumber || '1712345678',
-                                    docType: docType || 'cedula',
-                                    planName: selectedPlanToBuy.name,
-                                    basePrice: selectedPlanToBuy.basePrice,
-                                    finalPrice: calculateDynamicPrice(selectedPlanToBuy.basePrice),
-                                    province: province,
-                                    coverageStartDate: coverageStartDate,
-                                    dependents: dependants.map(d => ({
-                                      relation: getDependantAgeLabel(d.ageRange),
-                                      age: d.ageRange === '0-17' ? 10 : d.ageRange === '18-35' ? 25 : d.ageRange === '36-49' ? 42 : d.ageRange === '50-64' ? 58 : 70
-                                    })),
-                                    hospitalNetwork: selectedPlanToBuy.cobertura ? 'Red Cobertura Directa Colmedikal' : 'Red Sede Principal',
-                                    maxCoverage: selectedPlanToBuy.cobertura,
-                                    dedHosp: selectedPlanToBuy.dedHosp,
-                                    signatureText: signatureText,
-                                    features: selectedPlanToBuy.caracteristicas || [],
-                                    especialidades: selectedPlanToBuy.especialidades || {}
-                                  });
-                                }}
-                                className="flex items-center gap-2 p-3 px-5 bg-[#0C4169] text-white hover:bg-slate-900 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer shadow transition"
-                              >
-                                <Download className="w-4 h-4 text-sky-200" />
-                                <span>Descargar Cotización (PDF Único)</span>
-                              </button>
-
-                              <button
-                                onClick={() => {
-                                  alert(`Se ha despachado un nuevo correo electrónico formal de servicio al usuario con el adjunto PDF a: ${email}`);
-                                }}
-                                className="p-3 px-5 bg-white border border-slate-205 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-700 cursor-pointer shadow-sm transition"
-                              >
-                                Re-enviar por Correo Electrónico
-                              </button>
-                            </div>
-                          </div>
-
-                          {/* How to use guidelines */}
-                          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
-                            <div className="flex gap-2 items-center text-[#0C4169] font-black uppercase text-xs tracking-wider border-b border-slate-200 pb-2">
-                              <HelpCircle className="w-5 h-5 text-[#4597CA]" />
-                              <span>Guía de Uso Directo de su Plan de Medicina Prepagada</span>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700 leading-relaxed font-sans">
-                              
-                              <div className="space-y-2">
-                                <h5 className="font-extrabold text-[#0C4169] text-xs">🩺 Coordinación de Consultas del Plan</h5>
-                                <p>
-                                  Goza de consultas de medicina general y especialidades ilimitadas con cobertura del <strong>100% (sin copago)</strong> para el asegurado. Llame o escriba para agendar consultas dentro de la red:
-                                </p>
-                                <div className="p-2.5 bg-white border border-slate-200 rounded-xl space-y-1 mt-1 font-bold text-slate-800 text-[10.5px]">
-                                  <p>📞 Central Fija: 022 567191</p>
-                                  <p>💬 WhatsApp Red: 0994546328 - 0981975410</p>
-                                </div>
-                              </div>
-
-                              <div className="space-y-2">
-                                <h5 className="font-extrabold text-[#0C4169] text-xs">💊 Farmacias Aliadas para Medicina al 100%</h5>
-                                <p>
-                                  Retire sus medicamentos recetados por médicos de la red 100% cubiertos (sin pagar excedentes) en los siguientes puntos indicando su documento de identidad y CUC del certificado:
-                                </p>
-                                <div className="flex flex-wrap gap-1.5 mt-1">
-                                  <span className="px-2 py-0.5 bg-white border border-slate-200 rounded font-black text-[9.5px]">Medicity</span>
-                                  <span className="px-2 py-0.5 bg-white border border-slate-200 rounded font-black text-[9.5px]">Fybeca</span>
-                                  <span className="px-2 py-0.5 bg-white border border-slate-200 rounded font-black text-[9.5px]">Sana Sana</span>
-                                  <span className="px-2 py-0.5 bg-white border border-slate-200 rounded font-black text-[9.5px]">Farmacias Económicas</span>
-                                </div>
-                              </div>
-
-                            </div>
-                          </div>
-
-                          {/* Final Buttons */}
-                          <div className="flex justify-center pt-2">
-                            <button
-                              onClick={() => {
-                                setSelectedPlanToBuy(null);
-                                setShowResultScreen(false);
-                                setQuoteStep(1);
-                              }}
-                              className="px-8 py-3 bg-[#0C4169] text-white hover:bg-slate-900 rounded-2xl text-xs font-black uppercase tracking-wider cursor-pointer shadow-md transition hover:scale-101"
-                            >
-                              Finalizar Contratación
-                            </button>
-                          </div>
-
-                        </div>
-                      )}
-                    </div>
-
-                  </div>
-                ) : (
-                  /* COMPARATIVE PLANS GRID — compact cards */
-                  <>
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch font-sans">
-                      {plansComparativo.map((plan) => {
-                        const isPreselected = plan.id === preselectedPlanId;
-                        const isRec = plan.id === 'proteccion';
-                        const isHighlighted = isPreselected || isRec;
-                        const barColor = plan.id === 'inicio' ? 'bg-[#4597CA]' : plan.id === 'proteccion' ? 'bg-[#0C4169]' : 'bg-amber-500';
-                        return (
-                          <div
-                            key={plan.id}
-                            className={`bg-white rounded-3xl border transition-all duration-300 flex flex-col overflow-hidden ${
-                              isPreselected
-                                ? plan.id === 'plus'
-                                  ? 'border-amber-400 shadow-xl shadow-amber-100 ring-2 ring-amber-300'
-                                  : 'border-[#0C4169] shadow-xl shadow-[#0C4169]/10 ring-2 ring-[#4597CA]/40'
-                                : isHighlighted
-                                ? 'border-[#4597CA] shadow-xl'
-                                : 'border-slate-200 hover:border-slate-300 hover:shadow-lg'
-                            }`}
-                          >
-                            {isPreselected && (
-                              <div className={`text-center text-[9px] font-black uppercase tracking-widest py-1.5 ${plan.id === 'plus' ? 'bg-amber-500 text-white' : 'bg-[#0C4169] text-white'}`}>
-                                Tu plan seleccionado
-                              </div>
-                            )}
-                            {/* Color bar */}
-                            <div className={`h-1.5 w-full ${barColor}`} />
-
-                            <div className="p-6 space-y-4 flex-grow">
-                              {/* Name + badge */}
-                              <div className="space-y-1">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${plan.id === 'inicio' ? 'bg-[#EBF5FD] border-[#4597CA]/40 text-[#1a5f9a]' : plan.id === 'proteccion' ? 'bg-[#0C4169]/10 border-[#0C4169]/30 text-[#0C4169]' : 'bg-amber-50 border-amber-200 text-amber-700'}`}>
-                                    {plan.name}
-                                  </span>
-                                  {isRec && !isPreselected && <span className="text-[8.5px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700">Recomendado</span>}
-                                </div>
-                                <p className="text-[10px] text-slate-400">Medicina Prepagada Colmedikal</p>
-                              </div>
-
-                              {/* Price */}
-                              <div className="py-3 border-t border-b border-slate-100 flex justify-between items-baseline">
-                                <div>
-                                  <span className="text-slate-400 text-[9px] block font-black tracking-wider uppercase font-mono">VALOR CONTRATACIÓN</span>
-                                  <span className="text-3xl font-black font-mono text-[#0C4169] tracking-tight">${calculateDynamicPrice(plan.basePrice)}</span>
-                                  <span className="text-slate-500 text-xs font-semibold">/mes</span>
-                                </div>
-                                {dependants.length > 0 && (
-                                  <div className="text-right">
-                                    <span className="text-slate-400 text-[9px] block font-mono uppercase tracking-wider font-bold">BASE</span>
-                                    <span className="text-xs font-bold text-slate-700 font-mono">${plan.basePrice}.00</span>
-                                  </div>
-                                )}
-                              </div>
-
-                              {/* Top 2 highlights */}
-                              <ul className="space-y-1.5">
-                                {plan.caracteristicas.slice(0, 2).map((feat: string, idx: number) => (
-                                  <li key={idx} className="flex gap-1.5 items-start text-[11px] text-slate-600">
-                                    <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
-                                    <span>{feat}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            {/* CTAs */}
-                            <div className="p-5 bg-slate-50 border-t border-slate-100 space-y-2">
-                              <button
-                                onClick={() => setModalPlan(plan)}
-                                className="w-full py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer transition flex items-center justify-center gap-1.5"
-                              >
-                                <FileText className="w-3.5 h-3.5" />
-                                Ver detalles del plan
-                              </button>
-                              <button
-                                onClick={() => {
-                                  setSelectedPlanToBuy(plan);
-                                  setCheckoutStep(1);
-                                  const specificPrice = calculateDynamicPrice(plan.basePrice);
-                                  addLead({ fullName: `${firstName} ${lastName}`, email, phone, docType, docNumber, birthDate, type: dependants.length > 0 ? 'familiar' : 'individual', primaryAge: calculateAge(birthDate) ?? 35, childrenCount: dependants.length, childrenAges: dependants.map((d: any) => d.ageRange === '0-17' ? 10 : 25), basePlanId: plan.id, leadCode, selectedPlanName: `${plan.name} — $${plan.basePrice}/mes`, province }, specificPrice).then(() => notifyLead(leadCode, plan.id));
-                                  sendLeadToKommoCRM({ name: `${firstName} ${lastName}`, email, phone, subject: `Contratación: ${plan.name}`, amount: specificPrice, province, details: `PLAN: ${plan.name} | Base: $${plan.basePrice}/mes | Total: $${specificPrice}/mes | Ref: ${leadCode} | Dependientes: ${dependants.length}`, leadCode, planName: plan.name });
-                                }}
-                                className="w-full py-3 rounded-xl bg-[#0C4169] hover:bg-slate-900 text-xs font-black uppercase tracking-wider text-white cursor-pointer shadow hover:shadow-md transition"
-                              >
-                                Contratar Este Plan
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </>
-                )}
-              </div>
-
           </div>
         )}
 

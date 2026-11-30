@@ -7,7 +7,7 @@ export default function FloatingWidget() {
   const location = useLocation();
 
   // WhatsApp Link for Colmedikal Ecuador
-  const whatsappUrl = "https://wa.me/593994546328?text=Hola%20Colmedikal%2C%20quisiera%20asesoria%20sobre%20los%20planes%20de%20medicina%20prepagada.";
+  const whatsappUrl = "https://wa.me/593994546328?text=Hola%20Colmedikal%2C%20quisiera%20asesoria%20para%20cotizar%20mi%20plan%20ideal.";
 
   const handlePageChange = (path: string) => {
     navigate(path);

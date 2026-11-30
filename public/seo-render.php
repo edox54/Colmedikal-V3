@@ -8,14 +8,14 @@ if (preg_match('/^\/blog\//', $path)) $basePath = '/blog-detalle';
 
 $routes = [
   '/' => [
-    'title'       => 'Colmedikal | Medicina Prepagada en Ecuador — Planes Familia e Individual',
-    'description' => 'Compara planes de medicina prepagada en Ecuador. Cobertura completa sin IESS obligatorio, acceso a médicos especialistas y clínicas privadas desde $10/mes.',
+    'title'       => 'Colmedikal | Medicina Prepagada en Ecuador',
+    'description' => 'Coticemos tu plan ideal de medicina prepagada en Ecuador. Cobertura completa sin IESS obligatorio, acceso a médicos especialistas y clínicas privadas.',
     'keywords'    => 'medicina prepagada Ecuador, seguro médico privado, plan médico familia, Colmedikal',
     'og_image'    => 'https://colmedikal.com/og-image.png',
   ],
   '/servicios' => [
     'title'       => 'Servicios de Medicina Prepagada | Colmedikal Ecuador',
-    'description' => 'Conoce todos los servicios de Colmedikal: hospitalización, cirugías, maternidad, atención ambulatoria y más. Planes desde $10 al mes.',
+    'description' => 'Conoce todos los servicios de Colmedikal: hospitalización, cirugías, maternidad, atención ambulatoria y más. Coticemos tu plan ideal.',
     'keywords'    => 'servicios medicina prepagada, hospitalización privada Ecuador, maternidad prepagada',
     'og_image'    => 'https://colmedikal.com/og-image.png',
   ],
@@ -51,13 +51,13 @@ $routes = [
   ],
   '/faqs' => [
     'title'       => 'Preguntas Frecuentes sobre Medicina Prepagada | Colmedikal',
-    'description' => '¿Qué es la medicina prepagada? ¿En qué se diferencia del IESS? Resolvemos todas tus dudas sobre planes médicos privados en Ecuador.',
+    'description' => '¿Qué es la medicina prepagada? ¿En qué se diferencia del IESS? Resolvemos todas tus dudas sobre medicina privada en Ecuador.',
     'keywords'    => 'preguntas medicina prepagada, diferencia IESS seguro privado, cómo funciona prepagada',
     'og_image'    => 'https://colmedikal.com/og-image.png',
   ],
   '/contacto' => [
     'title'       => 'Contacto | Colmedikal Ecuador — Asesores de Medicina Prepagada',
-    'description' => 'Contáctanos para asesoría personalizada sobre planes de medicina prepagada en Ecuador. WhatsApp, email y atención presencial disponibles.',
+    'description' => 'Contáctanos para asesoría personalizada sobre medicina prepagada en Ecuador. WhatsApp, email y atención presencial disponibles.',
     'keywords'    => 'contacto Colmedikal, asesor medicina prepagada Ecuador, WhatsApp salud',
     'og_image'    => 'https://colmedikal.com/og-image.png',
   ],

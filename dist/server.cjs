@@ -1947,19 +1947,19 @@ var post4 = {
     "En Ecuador, las empresas de medicina prepagada est\xE1n reguladas por la Superintendencia de Compa\xF1\xEDas, Valores y Seguros (SCVS), que establece los requisitos m\xEDnimos de solvencia y cobertura que deben cumplir. Colmedikal opera bajo esta regulaci\xF3n como **Colmedikal Compa\xF1\xEDa de Medicina Prepagada S.A.**, brindando planes de salud a individuos y familias en todo el territorio nacional.",
     "### \xBFC\xF3mo funciona exactamente?",
     "El funcionamiento de la medicina prepagada se basa en tres elementos clave:",
-    "1. **Cuota mensual fija:** El afiliado paga un monto mensual acordado seg\xFAn el plan elegido, la edad y el n\xFAmero de beneficiarios. En Colmedikal, los planes van desde $10 USD/mes por persona hasta planes premium con coberturas m\xE1s amplias.",
+    "1. **Cuota mensual fija:** El afiliado paga un monto mensual acordado seg\xFAn su cotizaci\xF3n, la edad y el n\xFAmero de beneficiarios.",
     "2. **Red de prestadores:** La empresa de medicina prepagada tiene convenios con cl\xEDnicas, hospitales, especialistas y laboratorios de su red. Cuando el afiliado necesita atenci\xF3n, acude directamente a uno de estos prestadores sin necesidad de hacer pagos de bolsillo significativos.",
-    "3. **Autorizaci\xF3n directa:** En la mayor\xEDa de los casos, la atenci\xF3n es autorizada en tiempo real por la empresa al prestador. El afiliado solo presenta su carn\xE9 de afiliaci\xF3n y, en algunos planes, cubre un deducible m\xEDnimo anual (en Colmedikal: $40 USD/a\xF1o de hospitalizaci\xF3n).",
+    "3. **Autorizaci\xF3n directa:** En la mayor\xEDa de los casos, la atenci\xF3n es autorizada en tiempo real por la empresa al prestador. El afiliado solo presenta su carn\xE9 de afiliaci\xF3n y, seg\xFAn su contrato, cubre un deducible.",
     "El resultado: atenci\xF3n m\xE9dica inmediata, sin esperas burocr\xE1ticas y sin desembolsos imprevistos de dinero en momentos de crisis de salud.",
     "### \xBFQu\xE9 cubre la medicina prepagada?",
-    "La cobertura var\xEDa seg\xFAn el plan contratado, pero en t\xE9rminos generales los planes de Colmedikal incluyen:",
+    "La cobertura var\xEDa seg\xFAn cada contrato, pero en t\xE9rminos generales puede incluir:",
     "* **Consultas con especialistas** sin necesidad de referencia de m\xE9dico general (acceso directo a cardiolog\xEDa, ginecolog\xEDa, neurolog\xEDa, dermatolog\xEDa y m\xE1s de 25 especialidades)",
     "* **Hospitalizaci\xF3n** en cl\xEDnicas privadas de primer nivel, incluyendo habitaci\xF3n, alimentaci\xF3n, medicaci\xF3n hospitalaria y honorarios m\xE9dicos",
     "* **Cirug\xEDa programada y de emergencia** cubierta hasta el l\xEDmite anual del plan",
     "* **Maternidad:** controles prenatales, parto (natural o ces\xE1rea) y atenci\xF3n del reci\xE9n nacido",
     "* **Emergencias 24/7**, incluyendo ambulancia terrestre",
     "* **Laboratorio cl\xEDnico e imagenolog\xEDa** (ecograf\xEDas, radiograf\xEDas, tomograf\xEDas seg\xFAn el plan)",
-    "* **Odontolog\xEDa b\xE1sica** en los planes que incluyen esta prestaci\xF3n",
+    "* **Odontolog\xEDa b\xE1sica**, seg\xFAn el contrato",
     "Puedes revisar el detalle completo de coberturas seg\xFAn cada plan en nuestra p\xE1gina de [servicios m\xE9dicos](/servicios).",
     "### \xBFQu\xE9 NO cubre la medicina prepagada?",
     "Es igualmente importante conocer las exclusiones m\xE1s comunes para no tener sorpresas:",
@@ -1968,11 +1968,7 @@ var post4 = {
     "* **Cosm\xE9ticos y est\xE9ticos:** Cirug\xEDas pl\xE1sticas con fines est\xE9ticos (sin indicaci\xF3n m\xE9dica) generalmente no est\xE1n cubiertas.",
     "* **Preexistencias declaradas en per\xEDodo de exclusi\xF3n:** Las enfermedades preexistentes declaradas entran a cobertura reci\xE9n a partir del mes 25 de afiliaci\xF3n.",
     "### \xBFCu\xE1nto cuesta la medicina prepagada en Ecuador?",
-    "El costo mensual depende de varios factores: la edad del afiliado, el plan elegido y el n\xFAmero de beneficiarios. En Colmedikal, los valores de referencia son:",
-    "* **Plan Esencial:** desde $10 USD/mes por persona",
-    "* **Plan Recomendado:** desde $14 USD/mes por persona",
-    "* **Plan Platinum:** desde $24 USD/mes por persona",
-    "Estos valores corresponden a personas adultas j\xF3venes; el precio aumenta progresivamente con la edad. Para conocer el valor exacto seg\xFAn tu perfil familiar, utiliza nuestro [cotizador en l\xEDnea](/cotizador) que calcula la tarifa en segundos.",
+    "El costo depende de varios factores: la edad del afiliado, las coberturas que necesita y el n\xFAmero de beneficiarios. Coticemos tu plan ideal: deja tus datos en nuestro [cotizador en l\xEDnea](/cotizador) y un asesor te contactar\xE1.",
     "### \xBFPor qu\xE9 elegir medicina prepagada en Ecuador?",
     "El sistema p\xFAblico de salud (IESS, hospitales del MSP) tiene cobertura universal pero enfrenta desaf\xEDos estructurales: agendamiento de especialistas que puede tomar semanas o meses, desabastecimiento de medicamentos e infraestructura con saturaci\xF3n cr\xF3nica. La medicina prepagada privada es la respuesta a esa brecha:",
     "* Atenci\xF3n el mismo d\xEDa en la mayor\xEDa de consultas de especialidad",
@@ -2029,7 +2025,7 @@ var post5 = {
     "### Comparativa directa: IESS vs. Medicina Prepagada",
     "| Criterio | IESS / MSP | Medicina Prepagada (Colmedikal) |",
     "|---|---|---|",
-    "| Costo | Aporte obligatorio (~9,45% del salario) | Desde $10 USD/mes por persona |",
+    "| Costo | Aporte obligatorio (~9,45% del salario) | Cuota seg\xFAn tu cotizaci\xF3n |",
     "| Acceso a especialistas | 2 a 8 semanas de espera | Mismo d\xEDa o 24-48 horas |",
     "| Red de prestadores | Hospitales p\xFAblicos del sistema | Cl\xEDnicas privadas de alta complejidad |",
     "| Habitaci\xF3n hospitalaria | Compartida (sala general) | Privada |",
@@ -2047,7 +2043,7 @@ var post5 = {
     "En ese caso, el IESS funciona como una red de seguridad de base y la medicina prepagada como el nivel de atenci\xF3n premium que decides activar cuando lo necesitas.",
     "### Conclusi\xF3n",
     "El sistema p\xFAblico ofrece cobertura universal y es una red de seguridad fundamental para todos los ecuatorianos. Sin embargo, sus limitaciones estructurales \u2014tiempos de espera, saturaci\xF3n y burocracia\u2014 hacen que muchas familias busquen complementarlo con un plan privado. La medicina prepagada de Colmedikal est\xE1 dise\xF1ada precisamente para cubrir esa brecha: atenci\xF3n m\xE9dica \xE1gil, de alta calidad y sin sorpresas econ\xF3micas.",
-    "Conoce los planes disponibles y cotiza en minutos usando nuestro [cotizador en l\xEDnea](/cotizador), o [agenda una asesor\xEDa gratuita](/agendamiento) con nuestro equipo.",
+    "Coticemos tu plan ideal usando nuestro [cotizador en l\xEDnea](/cotizador), o [agenda una asesor\xEDa gratuita](/agendamiento) con nuestro equipo.",
     "Tambi\xE9n te puede interesar: [\xBFQu\xE9 es la medicina prepagada y c\xF3mo funciona?](/blog/que-es-medicina-prepagada) \xB7 [Seguro de salud vs. Medicina Prepagada: \xBFCu\xE1l me conviene?](/blog/seguro-salud-vs-medicina-prepagada)."
   ]
 };
@@ -2080,7 +2076,7 @@ var post6 = {
     "La **medicina prepagada** es un modelo de salud privada en el que el afiliado paga una cuota mensual fija y accede directamente a atenci\xF3n m\xE9dica en la red de prestadores de la empresa, **sin necesidad de pagar de bolsillo** ni tramitar reembolsos posteriores. La empresa de medicina prepagada coordina y paga directamente al m\xE9dico o cl\xEDnica.",
     "**Caracter\xEDsticas clave de la medicina prepagada:**",
     "* **Pago directo al prestador:** vas a la cl\xEDnica con tu carn\xE9, la empresa autoriza y paga directamente \u2014 sin desembolso inmediato tuyo",
-    "* **Deducible m\xEDnimo y fijo:** en Colmedikal, el deducible de hospitalizaci\xF3n es de apenas $40 USD anuales, independientemente del n\xFAmero de eventos",
+    "* **Deducible definido:** se acuerda en cada contrato",
     "* **Sin coaseguro en la mayor\xEDa de prestaciones:** el afiliado no paga porcentaje adicional del gasto cubierto",
     "* **Cuota mensual estable y predecible:** el valor no var\xEDa mes a mes por factores de siniestralidad",
     "* **Red cerrada de prestadores:** la atenci\xF3n es dentro de la red convenida de cl\xEDnicas y especialistas de Colmedikal a nivel nacional",
@@ -2089,7 +2085,7 @@ var post6 = {
     "|---|---|---|",
     "| \xBFQui\xE9n paga al m\xE9dico? | T\xFA primero, luego te reembolsan | La empresa, directamente |",
     "| Tiempo para recuperar el dinero | D\xEDas a semanas | No aplica \u2014 no pagas de bolsillo |",
-    "| Deducible | $200 \u2013 $1.000+ USD/a\xF1o | $40 USD/a\xF1o (hospitalizaci\xF3n) |",
+    "| Deducible | $200 \u2013 $1.000+ USD/a\xF1o | Seg\xFAn contrato |",
     "| Coaseguro | S\xED (ej: 20% a tu cargo) | No en la mayor\xEDa de prestaciones |",
     "| Prima / cuota | Variable, puede subir al renovar | Fija seg\xFAn plan y edad al afiliarse |",
     "| Libre elecci\xF3n de m\xE9dico | Amplia o total | Dentro de la red de Colmedikal |",
@@ -2135,11 +2131,11 @@ var post7 = {
     "Es una de las preguntas m\xE1s frecuentes que recibimos en Colmedikal, y es completamente v\xE1lida. Si tienes entre 20 y 35 a\xF1os, probablemente no visitas al m\xE9dico con frecuencia, rara vez te hospitalizas y sientes que pagar\xEDas una cuota mensual por algo que no usas. Pero este razonamiento tiene varios errores de base que vale la pena desmontar.",
     "### Raz\xF3n 1: Las primas son m\xE1s bajas cuando eres joven",
     "Este es el argumento financiero m\xE1s poderoso. En medicina prepagada, el costo mensual se calcula seg\xFAn la **edad al momento de afiliaci\xF3n**. Una persona de 25 a\xF1os pagar\xE1 significativamente menos que una de 45 a\xF1os por exactamente el mismo plan y la misma cobertura.",
-    "En Colmedikal, el Plan Esencial para una persona de 25 a\xF1os puede estar en torno a los $10 USD/mes, mientras que para alguien de 45 a\xF1os el mismo plan puede costar m\xE1s del doble. **Afiliarte joven y sano es la decisi\xF3n financieramente m\xE1s inteligente que puedes tomar respecto a tu salud.**",
+    "En medicina prepagada, la cuota suele ser menor mientras m\xE1s joven te afilias. **Afiliarte joven y sano es una de las decisiones financieras m\xE1s inteligentes sobre tu salud.**",
     "Adem\xE1s, en muchas empresas de medicina prepagada la tarifa queda bloqueada o sube m\xEDnimamente con los a\xF1os: te unes barato y mantienes ese beneficio de costo por mucho tiempo.",
     "### Raz\xF3n 2: Los accidentes no distinguen edades",
     "La salud no es solo enfermedades cr\xF3nicas. Los accidentes de tr\xE1nsito, las lesiones deportivas, las fracturas, las emergencias por intoxicaciones o apendicitis aguda pueden ocurrirle a cualquier persona en cualquier momento, y tienen costos hospitalarios que pueden superar f\xE1cilmente los $5.000 USD en una cl\xEDnica privada.",
-    "Una hospitalizaci\xF3n de tres d\xEDas con cirug\xEDa en una cl\xEDnica privada de Quito o Guayaquil puede costarte entre $4.000 y $15.000 USD, dependiendo del procedimiento. Sin un plan de medicina prepagada, ese costo sale de tu bolsillo o del de tu familia. Con Colmedikal, el deducible m\xE1ximo que pagar\xEDas de hospitalizaci\xF3n es de $40 USD al a\xF1o.",
+    "Una hospitalizaci\xF3n de tres d\xEDas con cirug\xEDa en una cl\xEDnica privada de Quito o Guayaquil puede costarte entre $4.000 y $15.000 USD, dependiendo del procedimiento. Sin medicina prepagada, ese costo sale de tu bolsillo o del de tu familia.",
     "### Raz\xF3n 3: Las preexistencias son tu mayor riesgo futuro",
     "Cuando te afilias a medicina prepagada, debes declarar tu historial m\xE9dico. **Las enfermedades que ya tienes al momento de afiliarte** quedan sujetas a per\xEDodos de exclusi\xF3n: se cubren reci\xE9n a partir del mes 25. Las preexistencias no declaradas quedan excluidas permanentemente.",
     "Si esperas a afiliarte hasta que tengas una enfermedad diagnosticada (diabetes, hipertensi\xF3n, problemas card\xEDacos, tiroides), esa condici\xF3n quedar\xE1 excluida de tu cobertura por 24 meses o puede incluso ser motivo de rechazo del plan. **Afiliarte mientras est\xE1s sano es justamente cuando puedes entrar sin exclusiones relevantes.**",
@@ -2149,15 +2145,12 @@ var post7 = {
     "* Chequeo general con m\xE9dico de medicina interna",
     "* Ex\xE1menes de laboratorio b\xE1sicos (biometr\xEDa, glucosa, perfil lip\xEDdico, funci\xF3n renal)",
     "* Consultas de especialidad seg\xFAn historia familiar (cardiolog\xEDa si hay antecedentes, ginecolog\xEDa para mujeres, etc.)",
-    "Estos controles en cl\xEDnica privada sin plan pueden costar entre $200 y $400 USD al a\xF1o solo en consultas y laboratorios. Con un plan de Colmedikal activo, est\xE1n cubiertos dentro de tu cobertura regular. Aprende cu\xE1les son los [5 ex\xE1menes preventivos anuales indispensables](/blog/examenes-preventivos-anuales) para tu edad.",
+    "Estos controles en cl\xEDnica privada sin plan pueden costar entre $200 y $400 USD al a\xF1o solo en consultas y laboratorios. Con medicina prepagada pueden estar incluidos en tu cobertura. Aprende cu\xE1les son los [5 ex\xE1menes preventivos anuales indispensables](/blog/examenes-preventivos-anuales) para tu edad.",
     "### Raz\xF3n 5: La tranquilidad tiene valor",
     "M\xE1s all\xE1 de los n\xFAmeros, hay un factor que frecuentemente se subestima: la **tranquilidad de saber que est\xE1s cubierto**. Si tienes un accidente a medianoche, saber que puedes ir a una cl\xEDnica privada de primer nivel sin preocuparte por el costo es un valor enorme. Si tienes s\xEDntomas que te preocupan, puedes consultar con un especialista esta semana \u2014no en tres meses cuando consigas turno en el sistema p\xFAblico.",
     "Para personas j\xF3venes con vida activa, deportes, viajes internos frecuentes o responsabilidades laborales que no les permiten ausentarse por problemas de salud mal atendidos, la medicina prepagada es una herramienta de productividad tanto como de bienestar.",
     "### \xBFCu\xE1nto me cuesta siendo joven?",
-    "Para darte una referencia aproximada, los valores de Colmedikal para personas j\xF3venes son muy accesibles:",
-    "* Entre 18 y 30 a\xF1os: el Plan Esencial puede estar desde $10 USD/mes",
-    "* Entre 31 y 40 a\xF1os: los planes suben moderadamente, pero siguen siendo accesibles",
-    "* La cuota exacta depende del plan elegido y tu edad actual \u2014 calcula la tuya con nuestro [cotizador en l\xEDnea](/cotizador)",
+    "Depende de tu edad y de las coberturas que necesites. Coticemos tu plan ideal con nuestro [cotizador en l\xEDnea](/cotizador).",
     "### Conclusi\xF3n: el mejor momento es ahora",
     "Si est\xE1s sano y eres joven, tienes el privilegio de poder acceder a la medicina prepagada al menor costo posible, sin exclusiones por preexistencias y con la posibilidad de construir desde hoy un historial de cobertura que te proteger\xE1 durante d\xE9cadas.",
     'Esperar a "cuando lo necesite" es el error m\xE1s com\xFAn \u2014y m\xE1s costoso\u2014 en planificaci\xF3n de salud. La medicina prepagada no es un lujo; es una decisi\xF3n inteligente que se toma antes de necesitarla.',
@@ -2201,7 +2194,7 @@ function sendLeadToKeos(d, isNew) {
     province: d.province || "",
     members: d.members,
     childrenAges: (d.childrenAges || []).join(", "),
-    plan: d.plan || "Sin plan elegido",
+    plan: d.plan || "Plan ideal por definir",
     planId: d.planId || "",
     price: d.price,
     channel: d.source?.channel || "",
@@ -3099,18 +3092,9 @@ async function startServer() {
         return res.status(404).json({ success: false, message: "No encontrado" });
       }
       const d = leadMailData(lead);
-      if (typeof req.body?.planId === "string") {
-        const chosen = PLAN_CATALOG[req.body.planId];
-        if (!chosen) {
-          d.plan = "";
-          d.planId = void 0;
-          d.price = 0;
-        } else if (d.planId !== req.body.planId) {
-          d.planId = req.body.planId;
-          d.plan = `${chosen.name} \u2014 $${chosen.basePrice}/mes`;
-          d.price = chosen.basePrice;
-        }
-      }
+      d.plan = "";
+      d.planId = void 0;
+      d.price = 0;
       const { plan } = d;
       let sent = {};
       try {
@@ -3344,14 +3328,14 @@ async function startServer() {
     app.use(import_express7.default.static(distPath, { index: false }));
     const routes = {
       "/": {
-        title: "Colmedikal | Medicina Prepagada en Ecuador \u2014 Planes Familia e Individual",
-        description: "Planes de medicina prepagada en Ecuador desde $10/mes. Acceso directo a especialistas y clinicas privadas.",
+        title: "Colmedikal | Medicina Prepagada en Ecuador",
+        description: "Medicina prepagada en Ecuador. Coticemos tu plan ideal. Acceso directo a especialistas y clinicas privadas.",
         keywords: "medicina prepagada Ecuador, seguro m\xE9dico privado, plan m\xE9dico familia, Colmedikal",
         og_image: "https://colmedikal.com/og-image.jpg"
       },
       "/servicios": {
         title: "Servicios de Medicina Prepagada | Colmedikal Ecuador",
-        description: "Servicios Colmedikal: hospitalizacion, cirugias, maternidad y atencion ambulatoria. Planes desde $10/mes.",
+        description: "Servicios Colmedikal: hospitalizacion, cirugias, maternidad y atencion ambulatoria. Coticemos tu plan ideal.",
         keywords: "servicios medicina prepagada, hospitalizaci\xF3n privada Ecuador, maternidad prepagada",
         og_image: "https://colmedikal.com/og-image.jpg"
       },
@@ -3393,7 +3377,7 @@ async function startServer() {
       },
       "/contacto": {
         title: "Contacto | Colmedikal Ecuador \u2014 Asesores de Medicina Prepagada",
-        description: "Contacta a Colmedikal: asesoria sobre planes de salud. WhatsApp, email y atencion presencial.",
+        description: "Contacta a Colmedikal: asesoria sobre tu salud. WhatsApp, email y atencion presencial.",
         keywords: "contacto Colmedikal, asesor medicina prepagada Ecuador, WhatsApp salud",
         og_image: "https://colmedikal.com/og-image.jpg"
       },
@@ -3555,7 +3539,7 @@ ${[...staticUrls, ...extraUrls, ...blogUrls].join("\n")}
           disambiguatingDescription: "Empresa ecuatoriana de medicina prepagada, distinta de Colm\xE9dica Colombia",
           url: "https://colmedikal.com",
           logo: { "@type": "ImageObject", url: "https://colmedikal.com/og-image.jpg" },
-          description: "Empresa ecuatoriana de medicina prepagada con planes de salud individual, familiar y corporativo. Acceso inmediato a m\xE1s de 25 especialidades m\xE9dicas en cl\xEDnicas de alta complejidad en Ecuador.",
+          description: "Empresa ecuatoriana de medicina prepagada con atenci\xF3n individual, familiar y corporativa. Acceso inmediato a m\xE1s de 25 especialidades m\xE9dicas en cl\xEDnicas de alta complejidad en Ecuador.",
           foundingDate: "2011-10-05",
           address: {
             "@type": "PostalAddress",
@@ -3604,7 +3588,7 @@ ${[...staticUrls, ...extraUrls, ...blogUrls].join("\n")}
           inLanguage: "es-EC",
           mainEntity: [
             { "@type": "Question", name: "\xBFQu\xE9 es la medicina prepagada en Ecuador?", acceptedAnswer: { "@type": "Answer", text: "La medicina prepagada es un sistema de salud privado en el que el afiliado paga una cuota mensual a cambio de cobertura m\xE9dica inmediata: consultas con especialistas sin referencia, hospitalizaci\xF3n en cl\xEDnicas privadas, cirug\xEDas, maternidad y emergencias 24/7, todo sin depender del IESS." } },
-            { "@type": "Question", name: "\xBFCu\xE1nto cuesta la medicina prepagada Colmedikal?", acceptedAnswer: { "@type": "Answer", text: "Colmedikal ofrece tres planes: Plan Inicio 2K desde $10 USD/mes por persona (cobertura $2,000/a\xF1o), Plan Protecci\xF3n 3K desde $14 USD/mes ($3,000/a\xF1o) y Plan Plus 5K desde $24 USD/mes ($5,000/a\xF1o). Los precios var\xEDan seg\xFAn edad y n\xFAmero de beneficiarios." } },
+            { "@type": "Question", name: "\xBFCu\xE1nto cuesta la medicina prepagada Colmedikal?", acceptedAnswer: { "@type": "Answer", text: "El valor depende de tus necesidades. Coticemos tu plan ideal: deja tus datos en colmedikal.com/cotizador y un asesor te contactar\xE1." } },
             { "@type": "Question", name: "\xBFQu\xE9 son los per\xEDodos de carencia?", acceptedAnswer: { "@type": "Answer", text: "El per\xEDodo de carencia es el tiempo de espera desde la afiliaci\xF3n antes de que se active cada cobertura. En Colmedikal: emergencias 24 horas, consultas ambulatorias 30 d\xEDas, maternidad 60-90 d\xEDas, hospitalizaci\xF3n y cirug\xEDas 90 d\xEDas, y preexistencias declaradas 730 d\xEDas (24 meses)." } },
             { "@type": "Question", name: "\xBFC\xF3mo funcionan las preexistencias en Colmedikal?", acceptedAnswer: { "@type": "Answer", text: "Las enfermedades preexistentes declaradas al momento de la afiliaci\xF3n quedan cubiertas a partir del mes 25 de vigencia, hasta el l\xEDmite anual contratado o 20 salarios b\xE1sicos, conforme a la legislaci\xF3n ecuatoriana. Las preexistencias no declaradas quedan excluidas permanentemente." } },
             { "@type": "Question", name: "\xBFC\xF3mo solicitar un reembolso m\xE9dico en Colmedikal?", acceptedAnswer: { "@type": "Answer", text: "Ingresa a la secci\xF3n de Tr\xE1mites en L\xEDnea en colmedikal.com/tramites, sube la factura del m\xE9dico particular, la historia cl\xEDnica y la receta. El reembolso se procesa en un promedio de 5 d\xEDas h\xE1biles si la atenci\xF3n est\xE1 dentro de las coberturas del plan." } },

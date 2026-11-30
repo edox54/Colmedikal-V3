@@ -48,7 +48,7 @@ export const post: BlogPost = {
     '### Comparativa directa: IESS vs. Medicina Prepagada',
     '| Criterio | IESS / MSP | Medicina Prepagada (Colmedikal) |',
     '|---|---|---|',
-    '| Costo | Aporte obligatorio (~9,45% del salario) | Desde $10 USD/mes por persona |',
+    '| Costo | Aporte obligatorio (~9,45% del salario) | Cuota según tu cotización |',
     '| Acceso a especialistas | 2 a 8 semanas de espera | Mismo día o 24-48 horas |',
     '| Red de prestadores | Hospitales públicos del sistema | Clínicas privadas de alta complejidad |',
     '| Habitación hospitalaria | Compartida (sala general) | Privada |',
@@ -68,7 +68,7 @@ export const post: BlogPost = {
 
     '### Conclusión',
     'El sistema público ofrece cobertura universal y es una red de seguridad fundamental para todos los ecuatorianos. Sin embargo, sus limitaciones estructurales —tiempos de espera, saturación y burocracia— hacen que muchas familias busquen complementarlo con un plan privado. La medicina prepagada de Colmedikal está diseñada precisamente para cubrir esa brecha: atención médica ágil, de alta calidad y sin sorpresas económicas.',
-    'Conoce los planes disponibles y cotiza en minutos usando nuestro [cotizador en línea](/cotizador), o [agenda una asesoría gratuita](/agendamiento) con nuestro equipo.',
+    'Coticemos tu plan ideal usando nuestro [cotizador en línea](/cotizador), o [agenda una asesoría gratuita](/agendamiento) con nuestro equipo.',
     'También te puede interesar: [¿Qué es la medicina prepagada y cómo funciona?](/blog/que-es-medicina-prepagada) · [Seguro de salud vs. Medicina Prepagada: ¿Cuál me conviene?](/blog/seguro-salud-vs-medicina-prepagada).'
   ]
 };
